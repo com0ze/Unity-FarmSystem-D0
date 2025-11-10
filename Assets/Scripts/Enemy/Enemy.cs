@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public float speed;
+    public float stopDistance;
+    private Transform target;
+    [Header("적 능력치")]
+    public int health = 3;
+    private void Start()
+    {
+        target = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
+    }
+    private void Update()
+    {
+        if (Vector2.Distance(transform.position, target.position) > stopDistance)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
+        }
+    }
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+
+        // 체력 0 이하면 파괴
+        if (health <= 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+}

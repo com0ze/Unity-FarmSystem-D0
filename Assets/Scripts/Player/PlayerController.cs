@@ -1,0 +1,152 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;  // 새 입력 시스템
+
+//추가된 부분(김강현 11/8) : 무기 타입
+public enum WeaponID
+{
+    Unarmed = 0,
+    Chair = 1,
+    Extinguisher = 2,
+    Umbrella = 3
+
+}
+
+public class PlayerController : MonoBehaviour
+{
+    public GameObject gamestopscreen;
+    public float health = 100f;
+    public float speed = 2f;
+
+    //추가된 부분 (김강현 11/8)
+    [Header("무기 상태 ")]
+
+    public WeaponID currentWeaponState = WeaponID.Unarmed;
+    private WeaponID previousWeaponState;
+
+    [Header("무기 스크립트")]
+    public Unarmed UnarmedScript;
+    public Chair chairScript;
+    public Extinguisher ExtinguisherScript;
+    public Umbrella UmbrellaScript;
+
+
+    [Header("무기 외형")]
+    public GameObject unarmedVisuals;
+    public GameObject chairVisuals;
+    public GameObject ExtinguisherVisuals;
+    public GameObject UmbrellaVisuals;
+    //여기까지 (김강현 11/8)
+
+    void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+        Transform GameStopCanvas = gamestopscreen.transform.root;
+        DontDestroyOnLoad(GameStopCanvas.gameObject);
+    }
+
+    //추가된 부분 (김강현 11/8)
+    void Start()
+    {
+        previousWeaponState = currentWeaponState;
+        ChangeWeapon(currentWeaponState);
+    }
+    //여기까지(김강현 11/8)
+
+    public void Continue()
+    {
+        gamestopscreen.SetActive(false);
+        Time.timeScale = 1;
+    }
+
+    public void GameStop()
+    {
+        gamestopscreen.SetActive(true);
+        Time.timeScale = 0;
+    }
+
+    // 게임 종료 함수인데 에디터에서는 안 먹히고 빌드에서만 먹힙니다.
+    public void KillGame()
+    {
+        Application.Quit();
+    }
+
+    void Update()
+    {
+        // 키보드 객체
+        var kb = Keyboard.current;
+        if (kb == null)
+            return;
+
+        // WASD 입력 벡터 구성
+        Vector2 input = Vector2.zero;
+        if (kb.wKey.isPressed) input.y += 1f;
+        if (kb.sKey.isPressed) input.y -= 1f;
+        if (kb.aKey.isPressed) input.x -= 1f;
+        if (kb.dKey.isPressed) input.x += 1f;
+
+        // 일시정지 메뉴
+        if (kb.escapeKey.wasPressedThisFrame)
+        {
+            if (!gamestopscreen.activeSelf)
+                GameStop();
+            else
+                Continue();
+        }
+
+
+        // 대각선 속도 보정
+        if (input.sqrMagnitude > 1f) input = input.normalized;
+
+        // 이동 (월드 기준)
+        Vector3 delta = new Vector3(input.x, input.y, 0f) * speed * Time.deltaTime;
+        transform.Translate(delta, Space.World);
+
+        // 캐릭터 화면에 가두기
+        Camera currentCam = Camera.main;
+        Vector3 vp = currentCam.WorldToViewportPoint(transform.position);
+        vp.x = Mathf.Clamp01(vp.x);
+        vp.y = Mathf.Clamp01(vp.y);
+        transform.position = currentCam.ViewportToWorldPoint(vp);
+    }
+
+    // 추가된 부분(김강현 11/8)
+    public void ChangeWeapon(WeaponID newWeapon)
+    {
+        if (UnarmedScript != null) UnarmedScript.enabled = false;
+        if (chairScript != null) chairScript.enabled = false;
+        if (ExtinguisherScript != null) ExtinguisherScript.enabled = false;
+        if (UmbrellaScript != null) UmbrellaScript.enabled = false;
+
+        if (unarmedVisuals != null) unarmedVisuals.SetActive(false);
+        if (chairVisuals != null) chairVisuals.SetActive(false);
+        if (ExtinguisherVisuals != null) ExtinguisherVisuals.SetActive(false);
+        if (UmbrellaVisuals != null) UmbrellaVisuals.SetActive(false);
+
+        switch (newWeapon)
+        {
+            case WeaponID.Unarmed:
+                if (UnarmedScript != null) UnarmedScript.enabled = true;
+                if (unarmedVisuals != null) unarmedVisuals.SetActive(true);
+                break;
+
+            case WeaponID.Chair:
+                if (chairScript != null) chairScript.enabled = true;
+                if (chairVisuals != null) chairVisuals.SetActive(true);
+                break;
+
+            case WeaponID.Extinguisher:
+                if (ExtinguisherScript != null) ExtinguisherScript.enabled = true;
+                if (ExtinguisherVisuals != null) ExtinguisherVisuals.SetActive(true);
+                break;
+            case WeaponID.Umbrella:
+                if (UmbrellaScript != null) UmbrellaScript.enabled = true;
+                if (UmbrellaVisuals != null) UmbrellaVisuals.SetActive(true);
+                break;
+        }
+
+        currentWeaponState = newWeapon;
+        previousWeaponState = newWeapon;
+    }
+    //여기까지(김강현 11/8)
+}
