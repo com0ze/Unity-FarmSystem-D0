@@ -14,17 +14,17 @@ public class ButtonFunc : MonoBehaviour
         pc = FindFirstObjectByType<PlayerController>();
     }
     
-    public void C()
+    public void Con()
     {
         pc.Continue();
     }
     
-    public void S()
+    public void St()
     {
         pc.GameStop();
     }
     
-    public void K()
+    public void Kil()
     {
         pc.KillGame();
     }
