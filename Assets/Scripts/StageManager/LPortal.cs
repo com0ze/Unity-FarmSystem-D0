@@ -11,6 +11,7 @@ public class LPortal : MonoBehaviour
     public GameObject LCanvas;
     [HideInInspector]
     public string NextMap;
+    GameObject temp;
     void Start()
     {
         gm = FindFirstObjectByType<Gamemanager>();
@@ -41,13 +42,16 @@ public class LPortal : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             Vector2 LPos = new(transform.position.x, transform.position.y + 1f);
-            Instantiate(LCanvas, LPos, quaternion.identity);
+            temp = Instantiate(LCanvas, LPos, quaternion.identity);
         }    
     }
 
     void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
-            Destroy(LCanvas);
+        {
+            Destroy(temp);
+            temp = null;               
+        }
     }
 }

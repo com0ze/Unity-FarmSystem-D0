@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using Unity.Mathematics;
 
 public class RPortal : MonoBehaviour
 {
@@ -9,6 +11,7 @@ public class RPortal : MonoBehaviour
     public GameObject RCanvas;
     [HideInInspector]
     public string NextMap;
+    GameObject temp;
     void Start()
     {
         gm = FindFirstObjectByType<Gamemanager>();
@@ -37,12 +40,18 @@ public class RPortal : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
-            RCanvas.SetActive(true);
+        {
+            Vector2 RPos = new(transform.position.x, transform.position.y + 1f);
+            temp = Instantiate(RCanvas, RPos, quaternion.identity);
+        }   
     }
 
     void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
-            RCanvas.SetActive(false);
+        {
+            Destroy(temp);
+            temp = null;               
+        }
     }
 }
