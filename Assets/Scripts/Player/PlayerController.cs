@@ -8,8 +8,10 @@ public enum WeaponID
     Unarmed = 0,
     Chair = 1,
     Extinguisher = 2,
-    Umbrella = 3
-
+    Umbrella = 3, 
+    Book = 4, 
+    Laser = 5, 
+    Flask = 6
 }
 
 public class PlayerController : MonoBehaviour
@@ -23,13 +25,16 @@ public class PlayerController : MonoBehaviour
 
     public WeaponID currentWeaponState = WeaponID.Unarmed;
     private WeaponID previousWeaponState;
+    private SpriteRenderer spriteRenderer;
 
     [Header("무기 스크립트")]
     public Unarmed UnarmedScript;
     public Chair chairScript;
     public Extinguisher ExtinguisherScript;
     public Umbrella UmbrellaScript;
-
+    public Book BookScript;
+    public Laser LaserScript;
+    public Flask FlaskScript;
 
     [Header("무기 외형")]
     public GameObject unarmedVisuals;
@@ -37,12 +42,22 @@ public class PlayerController : MonoBehaviour
     public GameObject ExtinguisherVisuals;
     public GameObject UmbrellaVisuals;
     //여기까지 (김강현 11/8)
+    public GameObject BookVisuals;
+    public GameObject LaserVisuals;
+    public GameObject FlaskVisuals;
+
+    [Header("이동 방향 스프라이트")]
+    public Sprite upSprite;
+    public Sprite downSprite;
+    public Sprite leftSprite;
+    public Sprite rightSprite;
 
     void Awake()
     {
         DontDestroyOnLoad(gameObject);
         Transform GameStopCanvas = gamestopscreen.transform.root;
         DontDestroyOnLoad(GameStopCanvas.gameObject);
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     //추가된 부분 (김강현 11/8)
@@ -102,6 +117,21 @@ public class PlayerController : MonoBehaviour
         Vector3 delta = new Vector3(input.x, input.y, 0f) * speed * Time.deltaTime;
         transform.Translate(delta, Space.World);
 
+        if (Mathf.Abs(input.x) > Mathf.Abs(input.y))
+        {
+            if (input.x > 0)
+                spriteRenderer.sprite = rightSprite;
+            else
+                spriteRenderer.sprite = leftSprite;
+        }
+        else
+        {
+            if (input.y > 0)
+                spriteRenderer.sprite = upSprite;
+            else
+                spriteRenderer.sprite = downSprite;
+        }
+
         // 캐릭터 화면에 가두기
         Camera currentCam = Camera.main;
         Vector3 vp = currentCam.WorldToViewportPoint(transform.position);
@@ -117,11 +147,17 @@ public class PlayerController : MonoBehaviour
         if (chairScript != null) chairScript.enabled = false;
         if (ExtinguisherScript != null) ExtinguisherScript.enabled = false;
         if (UmbrellaScript != null) UmbrellaScript.enabled = false;
+        if (BookScript != null) BookScript.enabled = false;
+        if (LaserScript != null) LaserScript.enabled = false;
+        if (FlaskScript != null) FlaskScript.enabled = false;
 
         if (unarmedVisuals != null) unarmedVisuals.SetActive(false);
         if (chairVisuals != null) chairVisuals.SetActive(false);
         if (ExtinguisherVisuals != null) ExtinguisherVisuals.SetActive(false);
         if (UmbrellaVisuals != null) UmbrellaVisuals.SetActive(false);
+        if (BookVisuals != null) BookVisuals.SetActive(false);
+        if (LaserVisuals != null) LaserVisuals.SetActive(false);
+        if (FlaskVisuals != null) FlaskVisuals.SetActive(false);
 
         switch (newWeapon)
         {
@@ -142,6 +178,18 @@ public class PlayerController : MonoBehaviour
             case WeaponID.Umbrella:
                 if (UmbrellaScript != null) UmbrellaScript.enabled = true;
                 if (UmbrellaVisuals != null) UmbrellaVisuals.SetActive(true);
+                break;
+            case WeaponID.Book:
+                if (BookScript != null) BookScript.enabled = true;
+                if (BookVisuals != null) BookVisuals.SetActive(true);
+                break;
+            case WeaponID.Laser:
+                if (LaserScript != null) LaserScript.enabled = true;
+                if (LaserVisuals != null) LaserVisuals.SetActive(true);
+                break;
+            case WeaponID.Flask:
+                if (FlaskScript != null) FlaskScript.enabled = true;
+                if (FlaskVisuals != null) FlaskVisuals.SetActive(true);
                 break;
         }
 
