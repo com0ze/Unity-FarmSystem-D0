@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class ButtonFunc : MonoBehaviour
 {
     private PlayerController pc;
-    private string StartName = "StartScene";
+    private string StartName = "StartStage";
     private string MainName = "Boot";
     public void LoadStart()
     {

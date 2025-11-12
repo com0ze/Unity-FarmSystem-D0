@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class RPortal : MonoBehaviour
 {
     private Gamemanager gm;
+    public GameObject RCanvas;
     [HideInInspector]
     public string NextMap;
     void Start()
@@ -16,17 +17,32 @@ public class RPortal : MonoBehaviour
     }
     void Update()
     {
-        transform.RotateAround(transform.position, Vector3.forward, -60f * Time.deltaTime);
+        transform.RotateAround(transform.position, Vector3.forward, -360f * Time.deltaTime);
     }
     private void OnTriggerStay2D(Collider2D other)
     {
-        var kb = Keyboard.current;
-        if (kb.eKey.isPressed)
+        if (other.CompareTag("Player"))
         {
-            Destroy(gameObject);
-            // StageClear 리셋
-            gm.StageClear = false;
-            SceneManager.LoadScene(NextMap);
+            var kb = Keyboard.current;
+            if (kb.eKey.isPressed)
+            {
+                Destroy(gameObject);
+                // StageClear 리셋
+                gm.StageClear = false;
+                SceneManager.LoadScene(NextMap);
+            }
         }
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+            RCanvas.SetActive(true);
+    }
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+            RCanvas.SetActive(false);
     }
 }

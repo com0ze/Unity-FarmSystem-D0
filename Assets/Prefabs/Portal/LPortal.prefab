@@ -140,4 +140,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bceb00a353a3ebd47bbac459d1d93d97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LPortal
+  LCanvas: {fileID: 6762332732586526350, guid: 46d77832637719c45b09ef48dd487747, type: 3}
   NextMap: 

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;  // 새 입력 시스템
+using UnityEngine.UI;
 
 //추가된 부분(김강현 11/8) : 무기 타입
 public enum WeaponID

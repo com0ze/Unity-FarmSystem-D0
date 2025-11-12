@@ -130,7 +130,6 @@ GameObject:
   - component: {fileID: 92830445}
   - component: {fileID: 92830447}
   - component: {fileID: 92830446}
-  - component: {fileID: 92830448}
   m_Layer: 0
   m_Name: Tilemap
   m_TagString: Untagged
@@ -1670,52 +1669,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!61 &92830448
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 92830444}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 14, y: 10}
-  m_EdgeRadius: 0
 --- !u!1 &117733248
 GameObject:
   m_ObjectHideFlags: 0
@@ -2502,7 +2455,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 2
+  orthographic size: 2.2
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2678,13 +2631,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87ccd5bb85eab634a8c4e9cc8995ab8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gamemanager
+  SpawnLength: 1.5
   StageClear: 0
   n: 0
   Player: {fileID: 494557981}
   LPortal: {fileID: 2847358949536876615, guid: c2be3a19faf70394eaf376c744dede40, type: 3}
   RPortal: {fileID: 3332402695355075227, guid: 67e0e6ea1fc93f64ebc7bf9aeef50688, type: 3}
-  UpPortal: {fileID: 7783501613362578347, guid: 1bb6e9624a4cc864187f6ebd4fce41ab, type: 3}
-  TriangleSize: 2.5
   SemiStop: 0
   Llist:
   - S1_L0
@@ -2694,10 +2646,6 @@ MonoBehaviour:
   - S1_R0
   - S1_R1
   - S1_R2
-  Uplist:
-  - S1_Up0
-  - S1_Up1
-  - S1_Up2
   Bosslist:
   - Boss0
 --- !u!4 &619437085
@@ -3587,7 +3535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
-  BoundingShape2D: {fileID: 92830448}
+  BoundingShape2D: {fileID: 1864587131}
   Damping: 1
   SlowingDistance: 5
   OversizeWindow:
@@ -3620,7 +3568,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 34
-    OrthographicSize: 2
+    OrthographicSize: 2.2
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -5041,6 +4989,89 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86d921915a0508f4196b3138d0abf27c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventSystem
+--- !u!1 &1864587130
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1864587132}
+  - component: {fileID: 1864587131}
+  m_Layer: 0
+  m_Name: Wall
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!60 &1864587131
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864587130}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 7, y: 4.8}
+      - {x: 7, y: -4.8}
+      - {x: -7, y: -4.8}
+      - {x: -7, y: 4.8}
+  m_UseDelaunayMesh: 0
+--- !u!4 &1864587132
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864587130}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3812330723231220193
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5116,3 +5147,4 @@ SceneRoots:
   - {fileID: 1232257980}
   - {fileID: 3812330723231220193}
   - {fileID: 1534920400}
+  - {fileID: 1864587132}

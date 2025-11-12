@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class Gamemanager : MonoBehaviour
 {
     public static Gamemanager Instance; // 싱글톤 인스턴스
+    public float SpawnLength;
     [HideInInspector]
     public bool StageClear;
     [HideInInspector]
@@ -12,16 +13,13 @@ public class Gamemanager : MonoBehaviour
     public GameObject Player;
     private Transform Ptransform;
     public GameObject LPortal;
-    public GameObject RPortal;
-    public GameObject UpPortal;
-    public float TriangleSize; // 포탈 소환할 삼각형 한 변의 길이
+    public GameObject RPortal;   
     [HideInInspector]
     public bool SemiStop;
-    [Header("좌, 우, 상 씬 목록")]
+    [Header("좌, 우 씬 목록")]
     [SerializeField]
     public List<string> Llist;
     public List<string> Rlist;
-    public List<string> Uplist;
     public List<string> Bosslist;
     
     void Awake()
@@ -67,12 +65,10 @@ public class Gamemanager : MonoBehaviour
     {
         if (StageClear == true && SemiStop == false)
         {
-            Vector2 L = new (Ptransform.position.x - (TriangleSize / 2f), Ptransform.position.y - (TriangleSize / (2 * Mathf.Sqrt(3))));
+            Vector2 L = new (Ptransform.position.x - SpawnLength, Ptransform.position.y);
             Instantiate(LPortal, L, Quaternion.identity);
-            Vector2 R = new (Ptransform.position.x + (TriangleSize / 2f), Ptransform.position.y - (TriangleSize / (2 * Mathf.Sqrt(3))));
+            Vector2 R = new (Ptransform.position.x + SpawnLength, Ptransform.position.y);
             Instantiate(RPortal, R, Quaternion.identity);
-            Vector2 Up = new (Ptransform.position.x, Ptransform.position.y + (TriangleSize / Mathf.Sqrt(3f)));
-            Instantiate(UpPortal, Up, Quaternion.identity);
             SemiStop = true;
         }
     }
