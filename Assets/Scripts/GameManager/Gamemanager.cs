@@ -80,7 +80,7 @@ public class Gamemanager : MonoBehaviour
         // 클리어 기준 및 포탈 생성
         if (SemiStop == false && Dead == false && ((LimitedStage == true && mobcount == 0) || (LimitedStage == false && TimeLeft - Time.timeSinceLevelLoad <= 0))) // 유한맵
             StageClear = true;
-        if ((StageClear == true && Dead == false && SemiStop == false) || )
+        if ((StageClear == true && Dead == false && SemiStop == false))
         {
             Vector2 L = new(Ptransform.position.x - SpawnLength, Ptransform.position.y);
             Instantiate(LPortal, L, Quaternion.identity);
