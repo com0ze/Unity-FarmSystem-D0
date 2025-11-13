@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 4578781017986196670}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.00793, y: 0.37987, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -80,11 +80,16 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.37490213, y: 0.43093747}
-      - {x: -0.0014389157, y: -0.00420776}
-      - {x: 0.39029187, y: -0.3171154}
-      - {x: 0.58974385, y: -0.110818446}
-      - {x: 0.5861436, y: 0.21649504}
+    - - {x: 0.001236081, y: -0.004766688}
+      - {x: -0.4434953, y: 0.4712524}
+      - {x: -0.3405007, y: 0.5483617}
+      - {x: -0.244305, y: 0.5993323}
+      - {x: -0.1196666, y: 0.6323851}
+      - {x: 0.004643202, y: 0.6380278}
+      - {x: 0.1152015, y: 0.6366236}
+      - {x: 0.2789597, y: 0.5826613}
+      - {x: 0.3868175, y: 0.5157304}
+      - {x: 0.4625098, y: 0.4520343}
   m_UseDelaunayMesh: 0
 --- !u!50 &2426290470035243878
 Rigidbody2D:
@@ -126,4 +131,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
   destroyAfterTime: 0.2
-  damage: 1
