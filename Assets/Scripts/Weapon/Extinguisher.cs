@@ -73,7 +73,7 @@ public class Extinguisher : MonoBehaviour
                           kb.rightArrowKey.isPressed;
 
         bool isHitboxOn = smokeHitboxObject_Child.activeSelf;
-        bool isCooldown = Time.time < lastAttackTime + attackCooldown;
+        bool isCooldown = Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0;
 
         if (isCooldown && !isHitboxOn)
         {
@@ -95,7 +95,7 @@ public class Extinguisher : MonoBehaviour
         if (!smokeHitboxObject_Child.activeSelf)
         {
             smokeHitboxObject_Child.SetActive(true);
-            lastAttackTime = Time.time;
+            lastAttackTime = Time.timeSinceLevelLoad;
         }
         
         smokePivotObject.transform.Rotate(0, 0, -spinSpeed * Time.deltaTime);

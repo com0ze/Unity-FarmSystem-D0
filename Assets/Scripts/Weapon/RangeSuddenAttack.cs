@@ -1,22 +1,22 @@
 using UnityEngine;
 
-public class RangedAttack : MonoBehaviour
+public class RangeSuddenAttack : MonoBehaviour
 {
-    private int damage = 1; 
-
+    private int Curdamage; 
+    private Enemy enemyScript;
     public void Initialize(int damageFromWeapon)
     {
-        this.damage = damageFromWeapon;
+        this.Curdamage = damageFromWeapon;
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Enemy"))
         {
-            Enemy enemyScript = other.GetComponent<Enemy>();
+            enemyScript = other.GetComponent<Enemy>();
             if (enemyScript != null)
             {
-                enemyScript.TakeDamage(damage);
+                enemyScript.TakeDamage(Curdamage);
             }
         }
     }

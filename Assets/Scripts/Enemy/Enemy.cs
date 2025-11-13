@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+using Unity.Mathematics;
 
 public class Enemy : MonoBehaviour
 {
@@ -26,6 +28,17 @@ public class Enemy : MonoBehaviour
         if (health <= 0)
         {
             Destroy(gameObject);
+        }
+    }
+
+    public IEnumerator KeepTakeDamage(float dealtime, int damage)
+    {
+        yield return new WaitForSeconds(dealtime);
+        if (gameObject != null)
+        {
+            health -= damage;
+            if (health <= 0)
+                Destroy(gameObject);
         }
     }
 }

@@ -25,7 +25,7 @@ void Update()
             return;
 
         //쿨다운 체크
-        if (Time.time < lastAttackTime + attackCooldown)
+        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
         {
             return;
         }
@@ -44,7 +44,7 @@ void Update()
 
         if (attackDirection != Vector2.zero)
         {
-            lastAttackTime = Time.time;
+            lastAttackTime = Time.timeSinceLevelLoad;
             PerformAttack(attackDirection);
         }
     }

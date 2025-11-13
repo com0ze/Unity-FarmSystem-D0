@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using Unity.Mathematics;
 
 public class Flask : MonoBehaviour
 {
@@ -10,13 +11,18 @@ public class Flask : MonoBehaviour
     public float flaskSpeed = 700f;
     public float attackCooldown = 0.5f;
     public int damage = 1;
-
+    public float DealTime = 0.3f;
     private float lastAttackTime;
     private PlayerController player;
-
+    private float power = 1.5f;
+    void Awake()
+    {
+        player = GetComponent<PlayerController>();
+    }
     void Update()
     {
-        if (Time.time < lastAttackTime + attackCooldown)
+        power = 1.5f;
+        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
         {
             return;
         }
@@ -27,47 +33,42 @@ public class Flask : MonoBehaviour
         {
             attackDirection = Vector2.up;
         }
-        else if (Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.DownArrow))
         {
             attackDirection = Vector2.down;
         }
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
             attackDirection = Vector2.left;
         }
-        else if (Input.GetKeyDown(KeyCode.RightArrow))
+        if (Input.GetKeyDown(KeyCode.RightArrow))
         {
             attackDirection = Vector2.right;          
         }
 
-        if (attackDirection != Vector2.zero)
+        if (attackDirection != Vector2.zero && (attackDirection == Vector2.left || attackDirection == Vector2.right))
         {
-            lastAttackTime = Time.time;
-            PerformThrow(attackDirection);
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformThrow(attackDirection, power);
+        }
+        if (attackDirection != Vector2.zero && (attackDirection == Vector2.up))
+        {
+            power = 1.8f;
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformThrow(attackDirection, power);
+        }
+        if (attackDirection != Vector2.zero && (attackDirection == Vector2.down))
+        {
+            power = 0.4f;
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformThrow(attackDirection, power);
         }
     }
-
-    public void PerformThrow(Vector2 attackDirection)
+    public void PerformThrow(Vector2 attackDirection, float Power)
     {
-        GameObject flask = Instantiate(FlaskPrefab);
-        flask.transform.position = transform.position;
-        flask.GetComponent<Rigidbody2D>().AddForce((attackDirection + (Vector2.up * 1.5f)) * flaskSpeed);
+        GameObject flask = Instantiate(FlaskPrefab, transform.position, quaternion.identity);
+        flask.GetComponent<Rigidbody2D>().AddForce((attackDirection + (Vector2.up * Power)) * flaskSpeed);
         StartCoroutine(AutoCrashAfterTime(flask, 0.5f));
-
-        GameObject hitboxGO = Instantiate(hitboxPrefab);
-        hitboxGO.transform.position = player.transform.position;
-        RangedAttack hitboxScript = hitboxGO.GetComponent<RangedAttack>();
-
-        if (hitboxScript != null)
-        {
-            hitboxScript.Initialize(this.damage);
-        }
-        else
-        {
-            Debug.LogError(hitboxPrefab.name + " 프리팹에 RangedAttack.cs 스크립트가 없습니다!");
-        }
-
-        Destroy(hitboxGO, 0.7f);
     }
 
     IEnumerator AutoCrashAfterTime(GameObject flaskToDestroy, float delay)
@@ -81,9 +82,21 @@ public class Flask : MonoBehaviour
 
     public void Crash(GameObject flaskDestroy)
     {
-        GameObject crahsedSprite = Instantiate(crashedFlaskPrefab);
-        crahsedSprite.transform.position = flaskDestroy.transform.position;
+        GameObject crahsedSprite = Instantiate(crashedFlaskPrefab, flaskDestroy.transform.position, quaternion.identity);
         Destroy(crahsedSprite, 1.0f);
+        GameObject hitboxGO = Instantiate(hitboxPrefab, flaskDestroy.transform.position, quaternion.identity);
+        RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
+        if (hitboxScript != null)
+        {
+            hitboxScript.Initialize(damage, DealTime);
+        }
+        else
+        {
+            Debug.LogError(hitboxPrefab.name + " 프리팹에 알맞는 스크립트가 없습니다!");
+        }
+
+        Destroy(hitboxGO, 1f);
+        
         Destroy(flaskDestroy);
     }
 }

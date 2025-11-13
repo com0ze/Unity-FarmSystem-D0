@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4966980536735678676}
   - component: {fileID: 5858667443776997279}
   - component: {fileID: 730447868928927732}
-  - component: {fileID: 7187019389579634108}
+  - component: {fileID: 5833080475666990812}
   m_Layer: 0
   m_Name: FlaskHitbox
   m_TagString: Untagged
@@ -97,7 +97,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &7187019389579634108
+--- !u!114 &5833080475666990812
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -106,6 +106,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 5324534131682842690}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88aaabd04746a6e4693c26ded478873c, type: 3}
+  m_Script: {fileID: 11500000, guid: 65b8eaaa25ed7a04d8999bf62e7b9e80, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RangedAttack
+  m_EditorClassIdentifier: Assembly-CSharp::RangeKeepAttack

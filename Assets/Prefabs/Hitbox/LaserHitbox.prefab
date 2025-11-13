@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1748222144542741982}
   - component: {fileID: 3710945409664282453}
   - component: {fileID: 2488986077199622970}
-  - component: {fileID: 6640541500794526739}
+  - component: {fileID: 2540701482182800061}
   m_Layer: 0
   m_Name: LaserHitbox
   m_TagString: Untagged
@@ -107,7 +107,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &6640541500794526739
+--- !u!114 &2540701482182800061
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -116,6 +116,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 1173728543374418408}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88aaabd04746a6e4693c26ded478873c, type: 3}
+  m_Script: {fileID: 11500000, guid: 65b8eaaa25ed7a04d8999bf62e7b9e80, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RangedAttack
+  m_EditorClassIdentifier: Assembly-CSharp::RangeKeepAttack

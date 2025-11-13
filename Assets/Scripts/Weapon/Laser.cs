@@ -7,7 +7,7 @@ public class Laser : MonoBehaviour
     public GameObject hitboxPrefab;
     public float attackCooldown = 0.5f;
     public int damage = 1;
-
+    public float DealTime = 0.1f;
     private float lastAttackTime;
     private PlayerController player;
     private Dictionary<Vector2, Quaternion> visualRotations;
@@ -29,7 +29,7 @@ public class Laser : MonoBehaviour
 
     void Update()
     {
-        if (Time.time < lastAttackTime + attackCooldown)
+        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
         {
             return;
         }
@@ -38,16 +38,16 @@ public class Laser : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.UpArrow))
             attackDirection = Vector2.up;
-        else if (Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.DownArrow))
             attackDirection = Vector2.down;
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
             attackDirection = Vector2.left;
-        else if (Input.GetKeyDown(KeyCode.RightArrow))
+        if (Input.GetKeyDown(KeyCode.RightArrow))
             attackDirection = Vector2.right;
 
         if (attackDirection != Vector2.zero)
         {
-            lastAttackTime = Time.time;
+            lastAttackTime = Time.timeSinceLevelLoad;
             RotateLaserVisuals(attackDirection);
             PerformShoot(attackDirection);
         }
@@ -67,11 +67,11 @@ public class Laser : MonoBehaviour
         laser.transform.SetParent(player.LaserVisuals.transform);
         GameObject hitboxGO = Instantiate(hitboxPrefab);
         hitboxGO.transform.position = player.transform.position;
-        RangedAttack hitboxScript = hitboxGO.GetComponent<RangedAttack>();
+        RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
 
         if (hitboxScript != null)
         {
-            hitboxScript.Initialize(this.damage);
+            hitboxScript.Initialize(damage, DealTime);
         }
         else
         {
@@ -83,6 +83,6 @@ public class Laser : MonoBehaviour
         laser.transform.localRotation = Quaternion.identity; 
 
         Destroy(laser, 2.0f);
-        Destroy(hitboxGO, 2.2f);
+        Destroy(hitboxGO, 2.0f);
     }
 }

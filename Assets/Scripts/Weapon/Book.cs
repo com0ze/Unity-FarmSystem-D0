@@ -19,7 +19,7 @@ public class Book : MonoBehaviour
     
     void Update()
     {
-        if (Time.time < lastAttackTime + attackCooldown)
+        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
         {
             return;
         }
@@ -28,16 +28,16 @@ public class Book : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.UpArrow))
             attackDirection = Vector2.up;
-        else if (Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.DownArrow))
             attackDirection = Vector2.down; 
-        else if (Input.GetKeyDown(KeyCode.LeftArrow))
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
             attackDirection = Vector2.left;
-        else if (Input.GetKeyDown(KeyCode.RightArrow))
+        if (Input.GetKeyDown(KeyCode.RightArrow))
             attackDirection = Vector2.right;
 
         if (attackDirection != Vector2.zero)
         {
-            lastAttackTime = Time.time;
+            lastAttackTime = Time.timeSinceLevelLoad;
             PerformShoot(attackDirection);
         }
     }
@@ -48,7 +48,7 @@ public class Book : MonoBehaviour
         book.transform.position = player.transform.position;
         GameObject hitboxGO = Instantiate(hitboxPrefab);
         hitboxGO.transform.position = player.transform.position;
-        RangedAttack hitboxScript = hitboxGO.GetComponent<RangedAttack>();
+        RangeSuddenAttack hitboxScript = hitboxGO.GetComponent<RangeSuddenAttack>();
 
         if (hitboxScript != null)
         {
@@ -62,6 +62,6 @@ public class Book : MonoBehaviour
         book.GetComponent<Rigidbody2D>().AddForce(attackDirection * bookSpeed);
         
         Destroy(book, 2.0f);
-        Destroy(hitboxGO, 2.2f);
+        Destroy(hitboxGO, 2.0f);
     }
 }

@@ -20,7 +20,7 @@ public class Umbrella : MonoBehaviour
     void Update()
     {
         //쿨다운 체크
-        if (Time.time < lastAttackTime + attackCooldown)
+        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
         {
             return;
         }
@@ -38,7 +38,7 @@ public class Umbrella : MonoBehaviour
 
         if (attackDirection != Vector2.zero)
         {
-            lastAttackTime = Time.time;
+            lastAttackTime = Time.timeSinceLevelLoad;
             PerformAttack(attackDirection);
         }
     }

@@ -2428,6 +2428,7 @@ MonoBehaviour:
   flaskSpeed: 700
   attackCooldown: 0.5
   damage: 1
+  DealTime: 0.3
 --- !u!114 &494557993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2442,8 +2443,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Laser
   LaserPrefab: {fileID: 1884626363674811708, guid: c0456d7f0cded5940838f2f9e8a58e3d, type: 3}
   hitboxPrefab: {fileID: 1173728543374418408, guid: 4f0c46880df95234b8545ce9084dea89, type: 3}
-  attackCooldown: 0.5
+  attackCooldown: 5
   damage: 1
+  DealTime: 0.1
 --- !u!114 &494557994
 MonoBehaviour:
   m_ObjectHideFlags: 0
