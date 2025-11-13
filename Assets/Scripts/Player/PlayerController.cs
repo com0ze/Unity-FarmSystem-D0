@@ -20,6 +20,12 @@ public class PlayerController : MonoBehaviour
     public float health = 100f;
     public float speed = 2f;
 
+    // 추가된 부분 11/14 김강현
+    [Header("플레이어 스탯")]
+    public float maxHealth = 100f; // 최대 체력
+    public float damageMultiplier = 1.0f; // 데미지 배율
+    // 여기까지 (11/14 김강현)
+
     //추가된 부분 (김강현 11/8)
     [Header("무기 상태 ")]
 
@@ -197,4 +203,22 @@ public class PlayerController : MonoBehaviour
         previousWeaponState = newWeapon;
     }
     //여기까지(김강현 11/8)
+
+
+    //추가된 부분 11/14 김강현
+    //최대 체력 증가 함수
+    public void IncreaseMaxHealth(float amount)
+    {
+        maxHealth += amount;
+        health = maxHealth; // 체력 회복
+        Debug.Log("최대 체력 증가, 현재 체력 : " + maxHealth);
+    }
+
+    //데미지 배율 증가 함수
+    public void IncreaseDamageMultiplier(float amount)
+    {
+        damageMultiplier += amount;
+        Debug.Log("데미지 배율 증가, 현재 데미지 배율 : " + damageMultiplier);
+    }
+    //여기까지(김강현 11/14)
 }

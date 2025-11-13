@@ -12,6 +12,7 @@ public class RPortal : MonoBehaviour
     [HideInInspector]
     public string NextMap;
     GameObject temp;
+    private RewardData rewardToShow; // 추가한 부분 11/14 김강현 / 포탈이 보여줄 보상 정보
     void Start()
     {
         gm = FindFirstObjectByType<Gamemanager>();
@@ -22,6 +23,7 @@ public class RPortal : MonoBehaviour
     {
         transform.RotateAround(transform.position, Vector3.forward, -360f * Time.deltaTime);
     }
+
     private void OnTriggerStay2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -29,8 +31,13 @@ public class RPortal : MonoBehaviour
             var kb = Keyboard.current;
             if (kb.eKey.isPressed)
             {
+                // 추가된 부분 11/14 김강현
+                if (gm != null && rewardToShow != null)
+                {
+                    gm.OnRewardSelected(rewardToShow); // gm의 리워드 함수 호출
+                }
+                // 여기까지 (11/14 김강현)
                 Destroy(gameObject);
-                // StageClear 리셋
                 gm.StageClear = false;
                 SceneManager.LoadScene(NextMap);
             }
@@ -43,6 +50,12 @@ public class RPortal : MonoBehaviour
         {
             Vector2 RPos = new(transform.position.x, transform.position.y + 1f);
             temp = Instantiate(RCanvas, RPos, quaternion.identity);
+
+            // 추가된 부분 11/14 김강현
+            // 오른쪽 포탈에 보상 정보 저장
+            if (Gamemanager.Instance != null)
+                this.rewardToShow = Gamemanager.Instance.rightPortalReward; 
+            // 여기까지 (11/14 김강현)
         }   
     }
 

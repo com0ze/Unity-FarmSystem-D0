@@ -6,12 +6,19 @@ public class Extinguisher : MonoBehaviour
     [Header("소화기 스탯")]
     public int damage = 1;
     public float spinSpeed = 360f;
-    public float attackCooldown = 1.5f;
+    public float spinDuration = 3.0f; // 지속시간
+    public float attackCooldown = 1.0f; // 쿨타임
+
+    // 무기의 현재 상태 관리
+    private enum SpinState { Ready, Spinning, Cooldown }
+    private SpinState currentState = SpinState.Ready;
+
+    private float spinEndTime;      // 회전이 멈춰야 하는 시간
+    private float cooldownEndTime;  // 쿨타임이 끝나는 시간
 
     [Header("회전축")]
     public GameObject smokePivotObject;
 
-    private float lastAttackTime;
     private SpinAttack spinHitboxScript;
     
     private GameObject smokeHitboxObject_Child; 
@@ -46,6 +53,8 @@ public class Extinguisher : MonoBehaviour
         }
 
         smokeHitboxObject_Child.SetActive(false);
+        currentState = SpinState.Ready;
+        cooldownEndTime = Time.time;
     }
 
     void OnDisable()
@@ -67,42 +76,69 @@ public class Extinguisher : MonoBehaviour
         if (kb == null) return;
         if (smokePivotObject == null || smokeHitboxObject_Child == null) return;
 
-        bool isSpinning = kb.upArrowKey.isPressed ||
-                          kb.downArrowKey.isPressed || 
-                          kb.leftArrowKey.isPressed || 
-                          kb.rightArrowKey.isPressed;
-
-        bool isHitboxOn = smokeHitboxObject_Child.activeSelf;
-        bool isCooldown = Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0;
-
-        if (isCooldown && !isHitboxOn)
+        switch (currentState)
         {
-            return;
-        }
+            case SpinState.Ready:
+                bool spinKeyPressed = kb.upArrowKey.wasPressedThisFrame || 
+                                      kb.downArrowKey.wasPressedThisFrame || 
+                                      kb.leftArrowKey.wasPressedThisFrame || 
+                                      kb.rightArrowKey.wasPressedThisFrame;
+                
+                if (spinKeyPressed)
+                {
+                    StartAttack();
+                }
+                break;
 
-        if (isSpinning)
-        {
-            PerformAttack();
-        }
-        else
-        {
-            StopAttack();
+            case SpinState.Spinning:
+                if (Time.time >= spinEndTime)
+                {
+                    StopAttack();
+                }
+                else
+                {
+                    PerformSpinRotation();
+                }
+                break;
+
+            case SpinState.Cooldown:
+                if (Time.time >= cooldownEndTime)
+                {
+                    currentState = SpinState.Ready;
+                }
+                break;
         }
     }
 
-    void PerformAttack()
+    void StartAttack()
     {
+        currentState = SpinState.Spinning;
+        
+        spinEndTime = Time.time + spinDuration; 
+
         if (!smokeHitboxObject_Child.activeSelf)
         {
             smokeHitboxObject_Child.SetActive(true);
-            lastAttackTime = Time.timeSinceLevelLoad;
+
+            if (spinHitboxScript != null)
+            {
+                spinHitboxScript.ResetHitEnemies();
+            }
         }
-        
+    }
+
+    void PerformSpinRotation()
+    {
         smokePivotObject.transform.Rotate(0, 0, -spinSpeed * Time.deltaTime);
     }
 
     void StopAttack()
     {
+
+        currentState = SpinState.Cooldown;
+        
+        cooldownEndTime = Time.time + attackCooldown;
+
         if (smokeHitboxObject_Child.activeSelf)
         {
             smokeHitboxObject_Child.SetActive(false);
