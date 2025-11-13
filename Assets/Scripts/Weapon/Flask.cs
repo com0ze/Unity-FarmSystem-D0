@@ -53,13 +53,13 @@ public class Flask : MonoBehaviour
         }
         if (attackDirection != Vector2.zero && (attackDirection == Vector2.up))
         {
-            power = 1.8f;
+            power = 1.5f;
             lastAttackTime = Time.timeSinceLevelLoad;
             PerformThrow(attackDirection, power);
         }
         if (attackDirection != Vector2.zero && (attackDirection == Vector2.down))
         {
-            power = 0.4f;
+            power = 1.6f;
             lastAttackTime = Time.timeSinceLevelLoad;
             PerformThrow(attackDirection, power);
         }
@@ -95,7 +95,7 @@ public class Flask : MonoBehaviour
             Debug.LogError(hitboxPrefab.name + " 프리팹에 알맞는 스크립트가 없습니다!");
         }
 
-        Destroy(hitboxGO, 1f);
+        //Destroy(hitboxGO, 1f);
         
         Destroy(flaskDestroy);
     }
