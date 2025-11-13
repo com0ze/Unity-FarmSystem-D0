@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.Mathematics;
 public class Laser : MonoBehaviour
 {
     [Header("레이저 무기 스탯")]
@@ -63,10 +64,18 @@ public class Laser : MonoBehaviour
 
     public void PerformShoot(Vector2 attackDirection)
     {
+        player.LaserVisuals.gameObject.SetActive(true);
         GameObject laser = Instantiate(LaserPrefab);
         laser.transform.SetParent(player.LaserVisuals.transform);
-        GameObject hitboxGO = Instantiate(hitboxPrefab);
-        hitboxGO.transform.position = player.transform.position;
+        
+        Vector3 worldOffset = new Vector3(attackDirection.x * 2.0f, attackDirection.y * 2.0f, 0);
+        laser.transform.position = player.LaserVisuals.transform.position + worldOffset;
+        laser.transform.localRotation = Quaternion.identity; 
+
+        GameObject hitboxGO = Instantiate(hitboxPrefab, laser.transform.position, quaternion.identity);
+        hitboxGO.transform.SetParent(laser.transform);
+        hitboxGO.transform.localRotation = Quaternion.identity;
+        hitboxGO.transform.localScale = Vector3.one;
         RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
 
         if (hitboxScript != null)
@@ -78,11 +87,6 @@ public class Laser : MonoBehaviour
             Debug.LogError(hitboxPrefab.name + " 프리팹에 RangedAttack.cs 스크립트가 없습니다!");
         }
 
-        Vector3 worldOffset = new Vector3(attackDirection.x * 2.0f, attackDirection.y * 2.0f, 0);
-        laser.transform.position = player.LaserVisuals.transform.position + worldOffset;
-        laser.transform.localRotation = Quaternion.identity; 
-
         Destroy(laser, 2.0f);
-        Destroy(hitboxGO, 2.0f);
     }
 }

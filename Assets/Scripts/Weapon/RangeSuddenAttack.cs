@@ -17,16 +17,8 @@ public class RangeSuddenAttack : MonoBehaviour
             if (enemyScript != null)
             {
                 enemyScript.TakeDamage(Curdamage);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
                 GameObject projectile = transform.parent.gameObject; 
                 Destroy(projectile);
->>>>>>> Stashed changes
-=======
-                GameObject projectile = transform.parent.gameObject; 
-                Destroy(projectile);
->>>>>>> Stashed changes
             }
         }
     }

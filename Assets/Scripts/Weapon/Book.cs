@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Mathematics;
 
 public class Book : MonoBehaviour
 {
@@ -46,22 +47,21 @@ public class Book : MonoBehaviour
     {
         GameObject book = Instantiate(BookPrefab);
         book.transform.position = player.transform.position;
-        GameObject hitboxGO = Instantiate(hitboxPrefab);
-        hitboxGO.transform.position = player.transform.position;
+        book.GetComponent<Rigidbody2D>().AddForce(attackDirection * bookSpeed);
+        GameObject hitboxGO = Instantiate(hitboxPrefab, book.transform.position, quaternion.identity);
+        hitboxGO.transform.SetParent(book.transform);
         RangeSuddenAttack hitboxScript = hitboxGO.GetComponent<RangeSuddenAttack>();
 
         if (hitboxScript != null)
         {
             hitboxScript.Initialize(this.damage);
+
         }
         else
         {
             Debug.LogError(hitboxPrefab.name + " 프리팹에 RangedAttack.cs 스크립트가 없습니다!");
         }
-
-        book.GetComponent<Rigidbody2D>().AddForce(attackDirection * bookSpeed);
         
         Destroy(book, 2.0f);
-        Destroy(hitboxGO, 2.0f);
     }
 }
