@@ -17,6 +17,7 @@ public class RangeSuddenAttack : MonoBehaviour
             if (enemyScript != null)
             {
                 enemyScript.TakeDamage(Curdamage);
+                
             }
         }
     }
