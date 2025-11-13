@@ -83,7 +83,7 @@ public class Flask : MonoBehaviour
     public void Crash(GameObject flaskDestroy)
     {
         GameObject crahsedSprite = Instantiate(crashedFlaskPrefab, flaskDestroy.transform.position, quaternion.identity);
-        //Destroy(crahsedSprite, 1.0f);
+        Destroy(crahsedSprite, 1.0f);
         GameObject hitboxGO = Instantiate(hitboxPrefab, flaskDestroy.transform.position, quaternion.identity);
         RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
         if (hitboxScript != null)
