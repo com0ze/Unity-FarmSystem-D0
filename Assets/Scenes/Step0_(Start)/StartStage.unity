@@ -1811,6 +1811,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 117733248}
   m_CullTransparentMesh: 1
+--- !u!1 &243504687 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4671037082726054394, guid: 69d7218930ef35d44b4c0334343159fc, type: 3}
+  m_PrefabInstance: {fileID: 3812330723231220193}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &243504691
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243504687}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0.26999998}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 3.35, y: 3.56}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3.35, y: 3.56}
+  m_EdgeRadius: 0
 --- !u!1 &293118830
 GameObject:
   m_ObjectHideFlags: 0
@@ -2270,7 +2321,7 @@ MonoBehaviour:
   gamestopscreen: {fileID: 1521796693}
   health: 100
   speed: 2
-  currentWeaponState: 6
+  currentWeaponState: 1
   UnarmedScript: {fileID: 494557989}
   chairScript: {fileID: 494557988}
   ExtinguisherScript: {fileID: 494557990}
@@ -2407,7 +2458,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1416d21e867b704cadf620fa418afc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Umbrella
-  hitboxPrefab: {fileID: 0}
+  hitboxPrefab: {fileID: 1327312467537717248, guid: 01424f5b71f6edc45a645ad9eab71f4a, type: 3}
   damage: 1
   attackCooldown: 0.8
 --- !u!114 &494557992
@@ -5715,6 +5766,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 501910193444010644, guid: 69d7218930ef35d44b4c0334343159fc, type: 3}
+      propertyPath: health
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 4671037082726054394, guid: 69d7218930ef35d44b4c0334343159fc, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -5766,7 +5821,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4671037082726054394, guid: 69d7218930ef35d44b4c0334343159fc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 243504691}
   m_SourcePrefab: {fileID: 100100000, guid: 69d7218930ef35d44b4c0334343159fc, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
