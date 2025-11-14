@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -17,7 +18,11 @@ public enum WeaponID
 public class PlayerController : MonoBehaviour
 {
     public GameObject gamestopscreen;
-    public float health = 100f;
+    public float health = 10.0f;
+    public int FullHealth = 10;
+    public Image[] hearts = {};
+    public Sprite fullHeart;
+    public Sprite emptyHeart;
     public float speed = 2f;
 
     //추가된 부분 (김강현 11/8)
@@ -26,6 +31,7 @@ public class PlayerController : MonoBehaviour
     public WeaponID currentWeaponState = WeaponID.Unarmed;
     private WeaponID previousWeaponState;
     private SpriteRenderer spriteRenderer;
+    private Coroutine damageCoroutine;
 
     [Header("무기 스크립트")]
     public Unarmed UnarmedScript;
@@ -88,6 +94,26 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        for (int i = 0; i < hearts.Length; i++)
+        {
+            if (i < health)
+            {
+                hearts[i].sprite = fullHeart;
+                Color c = hearts[i].color;
+                c.a = 1f;
+                hearts[i].color = c;
+            }
+            else if (i < FullHealth)
+            {
+                hearts[i].sprite = emptyHeart;
+                Color c = hearts[i].color;
+                c.a = 1f;
+                hearts[i].color = c;
+            }
+            else 
+                continue;
+        }
+
         // 키보드 객체
         var kb = Keyboard.current;
         if (kb == null)
@@ -138,6 +164,44 @@ public class PlayerController : MonoBehaviour
         vp.x = Mathf.Clamp01(vp.x);
         vp.y = Mathf.Clamp01(vp.y);
         transform.position = currentCam.ViewportToWorldPoint(vp);
+    }
+
+    void TakeDamage(float value)
+    {
+        health -= value;
+        Debug.Log("player의 체력 : " + health);
+    }
+
+    IEnumerator DamageOverTime(float damage, float delay)
+    {
+        while (true)
+        {
+            TakeDamage(damage);
+            yield return new WaitForSeconds(delay);
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D coll)
+    {
+        if (coll.gameObject.CompareTag("Enemy"))
+        {
+            if (damageCoroutine == null)
+            {
+                damageCoroutine = StartCoroutine(DamageOverTime(1.0f, 1.0f));
+            }
+        }
+    }
+
+    void OnCollisionExit2D(Collision2D coll)
+    {
+        if (coll.gameObject.CompareTag("Enemy"))
+        {
+            if (damageCoroutine != null)
+            {
+                StopCoroutine(damageCoroutine);
+                damageCoroutine = null;
+            }
+        }
     }
 
     // 추가된 부분(김강현 11/8)
