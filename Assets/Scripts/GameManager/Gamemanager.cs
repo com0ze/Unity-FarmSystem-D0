@@ -12,7 +12,6 @@ public class Gamemanager : MonoBehaviour
     public GameObject DeathScreen;
     public float SpawnLength;
     [HideInInspector]
-    public int n;
     public GameObject Player;
     private Transform Ptransform;
     private PlayerController playerController;
@@ -44,7 +43,6 @@ public class Gamemanager : MonoBehaviour
     
     void Awake()
     {
-
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
