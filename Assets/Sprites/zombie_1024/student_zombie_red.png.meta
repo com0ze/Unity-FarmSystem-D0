@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f1de8eea56110d34fb74e8884a62eae7
+guid: e104696f1cef3184da283d4d8e1fd5c5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 458197496440977233
-    second: suit_zombie_0
+      213: -4097518675730003847
+    second: student_zombie_red_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 1024
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: suit_zombie_0
+      name: student_zombie_red_0
       rect:
         serializedVersion: 2
-        x: 10
+        x: 227
         y: 0
-        width: 46
-        height: 64
+        width: 621
+        height: 981
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 15776540238db5600800000000000000
-      internalID: 458197496440977233
+      spriteID: 97885985970b227c0800000000000000
+      internalID: -4097518675730003847
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      suit_zombie_0: 458197496440977233
+      student_zombie_red_0: -4097518675730003847
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

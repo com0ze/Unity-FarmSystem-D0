@@ -11,11 +11,11 @@ GameObject:
   - component: {fileID: 8392717039820612233}
   - component: {fileID: 3764776899434351664}
   - component: {fileID: 501910193444010644}
-  - component: {fileID: -5064146924554785717}
-  - component: {fileID: 3326060504099431916}
+  - component: {fileID: 4192642371127253160}
+  - component: {fileID: 3683953417053372054}
   m_Layer: 0
-  m_Name: Enemy
-  m_TagString: Untagged
+  m_Name: StudentZombie(Red)
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.92, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1318604752151557719, guid: 9959e65653f37524895bab8eb50dde9a, type: 3}
+  m_Sprite: {fileID: -4097518675730003847, guid: e104696f1cef3184da283d4d8e1fd5c5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -108,7 +108,7 @@ MonoBehaviour:
   speed: 1
   stopDistance: 0
   health: 3
---- !u!61 &-5064146924554785717
+--- !u!61 &4192642371127253160
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -146,15 +146,15 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.44, y: 0.62}
+    oldSize: {x: 0.6064453, y: 0.9580078}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.62}
+  m_Size: {x: 0.6730223, y: 0.95260566}
   m_EdgeRadius: 0
---- !u!50 &3326060504099431916
+--- !u!50 &3683953417053372054
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0

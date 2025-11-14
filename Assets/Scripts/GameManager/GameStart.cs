@@ -5,6 +5,7 @@ public class GameStart : MonoBehaviour
 {
     public void Gs()
     {
-        SceneManager.LoadScene("StartStage");
+        LoadingSceneManager.targetSceneName = "StartStage";
+        Initiate.Fade("Loading", Color.black, 1.0f);
     }
 }

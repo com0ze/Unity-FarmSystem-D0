@@ -65,11 +65,29 @@ public class PlayerController : MonoBehaviour
     public Sprite leftSprite;
     public Sprite rightSprite;
 
+    private static PlayerController instance;
+
     void Awake()
     {
+        // 버그 수정
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        instance = this;
         DontDestroyOnLoad(gameObject);
+        
         Transform GameStopCanvas = gamestopscreen.transform.root;
         DontDestroyOnLoad(GameStopCanvas.gameObject);
+        
+        if (hearts != null && hearts.Length > 0 && hearts[0] != null)
+        {
+            Transform heartsRoot = hearts[0].transform.root;
+            DontDestroyOnLoad(heartsRoot.gameObject);
+        }
+        
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
@@ -101,26 +119,32 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        for (int i = 0; i < hearts.Length; i++)
+        // hearts 배열 검증 (씬 전환 시 UI가 파괴될 수 있음)
+        if (hearts != null && hearts.Length > 0)
         {
-            if (i < health)
+            for (int i = 0; i < hearts.Length; i++)
             {
-                hearts[i].sprite = fullHeart;
-                Color c = hearts[i].color;
-                c.a = 1f;
-                hearts[i].color = c;
+                if (hearts[i] == null) // 개별 Image가 파괴되었는지 확인
+                    continue;
+                    
+                if (i < health)
+                {
+                    hearts[i].sprite = fullHeart;
+                    Color c = hearts[i].color;
+                    c.a = 1f;
+                    hearts[i].color = c;
+                }
+                else if (i < FullHealth)
+                {
+                    hearts[i].sprite = emptyHeart;
+                    Color c = hearts[i].color;
+                    c.a = 1f;
+                    hearts[i].color = c;
+                }
+                else 
+                    continue;
             }
-            else if (i < FullHealth)
-            {
-                hearts[i].sprite = emptyHeart;
-                Color c = hearts[i].color;
-                c.a = 1f;
-                hearts[i].color = c;
-            }
-            else 
-                continue;
         }
-
         // 키보드 객체
         var kb = Keyboard.current;
         if (kb == null)
