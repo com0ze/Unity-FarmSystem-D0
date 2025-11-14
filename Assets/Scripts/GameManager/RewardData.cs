@@ -8,7 +8,6 @@ public enum RewardType
     Damage
 }
 
-// Project 창에서 우클릭 > Create > Game/Reward Data 메뉴를 생성합니다.
 [CreateAssetMenu(fileName = "NewReward", menuName = "Game/Reward Data")]
 public class RewardData : ScriptableObject
 {

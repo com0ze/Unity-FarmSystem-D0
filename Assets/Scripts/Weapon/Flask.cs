@@ -88,7 +88,7 @@ public class Flask : MonoBehaviour
         RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
         if (hitboxScript != null)
         {
-            hitboxScript.Initialize(damage, DealTime);
+            hitboxScript.Initialize(damage, DealTime, player.damageMultiplier);
         }
         else
         {

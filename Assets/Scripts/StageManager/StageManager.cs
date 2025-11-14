@@ -1,3 +1,4 @@
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +11,6 @@ public class StageManager : MonoBehaviour
     private bool stageClear = false;
     private bool portalSpawned = false;
     private float stageStartTime;
-    
     void Start()
     {
         stageStartTime = Time.time;
@@ -38,21 +38,38 @@ public class StageManager : MonoBehaviour
             portalSpawned = true;
         }
     }
-    
+
+    // 남은 시간 반환 (무한맵용)
+    public float GetTimeLeft()
+    {
+        if (!isLimitedStage)
+        {
+            float timeElapsed = Time.time - stageStartTime;
+            return Mathf.Max(0f, timeLimit - timeElapsed);
+        }
+        return 0f;
+    }
+
+    // 적 수 반환 (유한맵용)
+    public int GetEnemyCount()
+    {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        return enemies.Length;
+    }
+
     void CheckStageClear()
     {
         if (isLimitedStage)
         {
-            // 유한맵 클리어 조건
-            GameObject enemy = GameObject.FindGameObjectWithTag("Enemy");
-            if (enemy == null)
+            // 유한맵: 적이 모두 사라졌는지 확인
+            if (GetEnemyCount() == 0)
             {
                 stageClear = true;
             }
         }
         else
         {
-            // 무한맵 클리어 조건
+            // 무한맵: 제한 시간이 지났는지 확인
             float timeElapsed = Time.time - stageStartTime;
             if (timeElapsed >= timeLimit)
             {
@@ -67,25 +84,5 @@ public class StageManager : MonoBehaviour
         {
             Gamemanager.Instance.SpawnPortals();
         }
-    }
-    
-    // 남은 시간 반환 (무한맵용)
-    public float GetTimeLeft()
-    {
-        if (isLimitedStage)
-            return 0f;
-        
-        float timeElapsed = Time.time - stageStartTime;
-        return Mathf.Max(0f, timeLimit - timeElapsed);
-    }
-    
-    // 적 수 반환 (유한맵용)
-    public int GetEnemyCount()
-    {
-        if (!isLimitedStage)
-            return 0;
-        
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        return enemies.Length;
     }
 }

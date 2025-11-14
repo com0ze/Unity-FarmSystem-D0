@@ -1,12 +1,16 @@
+using System;
 using UnityEngine;
 
 public class RangeSuddenAttack : MonoBehaviour
 {
-    private int Curdamage; 
+    private int Curdamage;
+    private float damageMultiplier = 1.0f;
+
     private Enemy enemyScript;
-    public void Initialize(int damageFromWeapon)
+    public void Initialize(int damageFromWeapon, float multiplierFromPlayer)
     {
         Curdamage = damageFromWeapon;
+        damageMultiplier = multiplierFromPlayer;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -16,7 +20,8 @@ public class RangeSuddenAttack : MonoBehaviour
             enemyScript = other.GetComponent<Enemy>();
             if (enemyScript != null)
             {
-                enemyScript.TakeDamage(Curdamage);
+                int finalDamage = Mathf.RoundToInt(Curdamage * damageMultiplier);
+                enemyScript.TakeDamage(finalDamage);
                 GameObject projectile = transform.parent.gameObject; 
                 Destroy(projectile);
             }
