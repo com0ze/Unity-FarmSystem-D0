@@ -2,18 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Linq;
+using System.Collections;
 
 public class Gamemanager : MonoBehaviour
 {
-    private int mobcount = 0; // 유한맵의 남은 몹 수
-    private float TimeLeft = 30f; // 무한맵 남은 시간
-    private bool LimitedStage = true; // 유한맵이면 true 무한이면 false
     private bool Dead = false;
+    private bool DeadStop = false;
     public static Gamemanager Instance; // 싱글톤 인스턴스
     public GameObject DeathScreen;
     public float SpawnLength;
-    [HideInInspector]
-    public bool StageClear;
     [HideInInspector]
     public int n;
     public GameObject Player;
@@ -21,8 +18,6 @@ public class Gamemanager : MonoBehaviour
     private PlayerController playerController;
     public GameObject LPortal;
     public GameObject RPortal;
-    [HideInInspector]
-    public bool SemiStop; // 포탈 중복 출현 방지
     [Header("좌, 우 씬 목록")]
     [SerializeField]
     public List<string> Llist;
@@ -97,27 +92,39 @@ public class Gamemanager : MonoBehaviour
     void Update()
     {
         // 죽음 처리
-        if (playerController.health <= 0f && SemiStop == false)
+        if (playerController.health <= 0f)
             Dead = true;
-
-        // 클리어 기준 및 포탈 생성
-        if (SemiStop == false && Dead == false && ((LimitedStage == true && mobcount == 0) || (LimitedStage == false && TimeLeft - Time.timeSinceLevelLoad <= 0))) // 유한맵
-            StageClear = true;
-        if ((StageClear == true && Dead == false && SemiStop == false))
+        // 사망
+        if (Dead == true && DeadStop == false)
+        {
+            DeadStop = true;
+            StartCoroutine(ShowDeathScreen());
+        }
+    }
+    
+    // 포탈 생성 (StageManager에서 호출)
+    public void SpawnPortals()
+    {
+        if (Player != null && Ptransform != null)
         {
             Vector2 L = new(Ptransform.position.x - SpawnLength, Ptransform.position.y);
             Instantiate(LPortal, L, Quaternion.identity);
             Vector2 R = new(Ptransform.position.x + SpawnLength, Ptransform.position.y);
             Instantiate(RPortal, R, Quaternion.identity);
-            SemiStop = true;
         }
-
-        // 사망
-        if (Dead == true && SemiStop == false)
-        {
-            SemiStop = true;
-            DeathScreen.SetActive(true);
-        }
+    }
+    
+    // 사망 상태 확인 (StageManager에서 호출)
+    public bool IsDead()
+    {
+        return Dead;
+    }
+    
+    // 사망 페이드
+    IEnumerator ShowDeathScreen()
+    {
+        DeathScreen.SetActive(true);
+        yield return null;
     }
 
 

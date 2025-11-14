@@ -8,17 +8,18 @@ public class ButtonFunc : MonoBehaviour
     private PlayerController pc;
     private string StartName = "StartStage";
     private string MainName = "Boot";
+    
     public void LoadStart()
     {
-        SceneManager.LoadScene(StartName);
+        LoadingSceneManager.targetSceneName = StartName;
+        LoadingSceneManager.shouldCleanDontDestroy = true;
+        Initiate.Fade("Loading", Color.black, 1.0f);
     }
     public void LoadMain() 
     {
-        SceneManager.LoadScene(MainName);
-    }
-    void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
+        LoadingSceneManager.targetSceneName = MainName;
+        LoadingSceneManager.shouldCleanDontDestroy = true; 
+        Initiate.Fade("Loading", Color.black, 1.0f);
     }
     
     void Start()

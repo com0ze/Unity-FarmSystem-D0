@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EventSystem : MonoBehaviour
 {
-    void Start()
+    void Awake()
     {
         DontDestroyOnLoad(gameObject);
     }

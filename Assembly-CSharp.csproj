@@ -60,6 +60,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
     <Compile Include="Assets\Scripts\StageManager\LPortal.cs" />
+    <Compile Include="Assets\Simple Scene Fade Load System\Scripts\Initiate.cs" />
     <Compile Include="Assets\Scripts\StageManager\StartScene.cs" />
     <Compile Include="Assets\Auto Letterbox\Util.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
@@ -90,6 +91,7 @@
     <Compile Include="Assets\Scripts\StageManager\RPortal.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Scripts\StageManager\StageManager.cs" />
     <Compile Include="Assets\Scripts\GameManager\Gamemanager.cs" />
     <Compile Include="Assets\Scripts\GameManager\GameStart.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
@@ -97,6 +99,8 @@
     <Compile Include="Assets\Scripts\Camera\VirtualCameraSetup.cs" />
     <Compile Include="Assets\Scripts\Weapon\RangeSuddenAttack.cs" />
     <Compile Include="Assets\Scripts\Weapon\Flask.cs" />
+    <Compile Include="Assets\Simple Scene Fade Load System\Scripts\DemoScript.cs" />
+    <Compile Include="Assets\Scripts\GameManager\LoadingSceneManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
     <Compile Include="Assets\Auto Letterbox\ForceCameraRatio.cs" />
@@ -106,6 +110,7 @@
     <Compile Include="Assets\Scripts\Weapon\Unarmed.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scripts\Weapon\Umbrella.cs" />
+    <Compile Include="Assets\Simple Scene Fade Load System\Scripts\Fader.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

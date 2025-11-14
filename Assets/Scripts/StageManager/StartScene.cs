@@ -12,15 +12,5 @@ public class StartScene : MonoBehaviour
         {
             int n = Random.Range(0, ListCnt);
         }
-        gm.StageClear = false;
-        gm.SemiStop = false;
-    }
-    
-    void Update()
-    {
-        if (gm != null && Time.time >= 5 && gm.StageClear == false)
-        {
-            gm.StageClear = true;
-        }
     }
 }
