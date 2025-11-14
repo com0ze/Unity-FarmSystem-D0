@@ -21,6 +21,11 @@ public class SpinAttack : MonoBehaviour
         hitEnemies.Clear();
     }
 
+    public void ResetHitEnemies()
+    {
+        hitEnemies.Clear();
+    }
+
     void OnTriggerStay2D(Collider2D other)
     {
         if (!other.CompareTag("Enemy"))

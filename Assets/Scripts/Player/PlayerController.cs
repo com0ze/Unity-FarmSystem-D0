@@ -18,12 +18,19 @@ public enum WeaponID
 public class PlayerController : MonoBehaviour
 {
     public GameObject gamestopscreen;
-    public float health = 10.0f;
-    public int numOfHearts = 10;
+
+    [Header("플레이어 스탯")]
+    public float health = 10.0f; // 현재 체력
+    public float FullHealth = 10.0f; // 최대 체력 (10개 x)
+
     public Image[] hearts = {};
     public Sprite fullHeart;
     public Sprite emptyHeart;
     public float speed = 2f;
+
+    // 추가된 부분 11/14 김강현
+    public float damageMultiplier = 1.0f; // 데미지 배율
+    // 여기까지 (11/14 김강현)
 
     //추가된 부분 (김강현 11/8)
     [Header("무기 상태 ")]
@@ -94,20 +101,24 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (health > numOfHearts)
-            health = numOfHearts;
-        
         for (int i = 0; i < hearts.Length; i++)
         {
             if (i < health)
+            {
                 hearts[i].sprite = fullHeart;
-            else
+                Color c = hearts[i].color;
+                c.a = 1f;
+                hearts[i].color = c;
+            }
+            else if (i < FullHealth)
+            {
                 hearts[i].sprite = emptyHeart;
-
-            if (i < numOfHearts)
-                hearts[i].enabled = true;
-            else
-                hearts[i].enabled = false;
+                Color c = hearts[i].color;
+                c.a = 1f;
+                hearts[i].color = c;
+            }
+            else 
+                continue;
         }
 
         // 키보드 객체
@@ -257,4 +268,23 @@ public class PlayerController : MonoBehaviour
         previousWeaponState = newWeapon;
     }
     //여기까지(김강현 11/8)
+
+
+    //추가된 부분 11/14 김강현
+    
+    //최대 체력 증가 함수
+    public void IncreaseMaxHealth(float amount)
+    {
+        FullHealth += amount;
+        health = FullHealth; // 체력 회복
+        Debug.Log("최대 체력 증가, 현재 체력 : " + FullHealth);
+    }
+
+    //데미지 배율 증가 함수
+    public void IncreaseDamageMultiplier(float amount)
+    {
+        damageMultiplier += amount;
+        Debug.Log("데미지 배율 증가, 현재 데미지 배율 : " + damageMultiplier);
+    }
+    //여기까지(김강현 11/14)
 }

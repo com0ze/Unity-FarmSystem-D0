@@ -6,7 +6,7 @@ public class RangeSuddenAttack : MonoBehaviour
     private Enemy enemyScript;
     public void Initialize(int damageFromWeapon)
     {
-        this.Curdamage = damageFromWeapon;
+        Curdamage = damageFromWeapon;
     }
 
     void OnTriggerEnter2D(Collider2D other)

@@ -8,7 +8,7 @@ public class MeleeAttack : MonoBehaviour
 
     public void Initialize(int damageFromWeapon)
     {
-        this.Curdamage = damageFromWeapon;
+        Curdamage = damageFromWeapon;
     }
 
     void Start()
