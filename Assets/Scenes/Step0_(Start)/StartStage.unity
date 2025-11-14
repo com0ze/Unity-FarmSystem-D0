@@ -2329,7 +2329,9 @@ MonoBehaviour:
   fullHeart: {fileID: -205270267638800340, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
   emptyHeart: {fileID: 7904136456745960365, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
   speed: 2
-  currentWeaponState: 6
+  maxHealth: 100
+  damageMultiplier: 1
+  currentWeaponState: 2
   UnarmedScript: {fileID: 494557989}
   chairScript: {fileID: 494557988}
   ExtinguisherScript: {fileID: 494557990}
@@ -2452,6 +2454,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Extinguisher
   damage: 1
   spinSpeed: 360
+  spinDuration: 3
   attackCooldown: 1.5
   smokePivotObject: {fileID: 293118830}
 --- !u!114 &494557991
@@ -2971,6 +2974,20 @@ MonoBehaviour:
   - S1_R2
   Bosslist:
   - Boss0
+  currentStageIndex: 0
+  currentPath: 0
+  meleeWeaponRewards:
+  - {fileID: 11400000, guid: 840bc51820742cc4faa0ae2aad31dd47, type: 2}
+  - {fileID: 11400000, guid: 3ca535ad22bf4a64895a2585b1064f19, type: 2}
+  - {fileID: 11400000, guid: 4eb2af6a3ab50d346b91657cc3fb543b, type: 2}
+  rangedWeaponRewards:
+  - {fileID: 11400000, guid: edcdfe7b9b57cad449312ad3e057e6cb, type: 2}
+  - {fileID: 11400000, guid: 9aa9f661fd861de498e234462baa91ad, type: 2}
+  - {fileID: 11400000, guid: 95c60c8817aff2c428da75ab044290b8, type: 2}
+  healthReward: {fileID: 11400000, guid: eb577d6505ec7584a91f3cc8da532514, type: 2}
+  damageReward: {fileID: 11400000, guid: 20d41551c1f735941ad46f7341ae1151, type: 2}
+  leftPortalReward: {fileID: 0}
+  rightPortalReward: {fileID: 0}
 --- !u!4 &619437085
 Transform:
   m_ObjectHideFlags: 0
@@ -3509,7 +3526,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &771063451
 Transform:
   m_ObjectHideFlags: 0
