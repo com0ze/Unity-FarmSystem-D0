@@ -36,12 +36,18 @@ public class LoadingSceneManager : MonoBehaviour
     public Slider progressBar; // 로딩바
     public TextMeshProUGUI stageNameText; // 다음 스테이지 이름
     public TextMeshProUGUI stageContext; // 스테이지 설명
-    
+    public TextMeshProUGUI clickToContinueText; // 클릭하여 이동
+
     [Header("최소 로딩 시간 (초)")]
     public float minimumLoadTime = 2f; // 최소 로딩 화면 표시 시간
     
     void Start()
     {
+        if (clickToContinueText != null)
+        {
+            clickToContinueText.gameObject.SetActive(false);
+        }
+
         stageNameText.text = PlaceList[targetSceneName];
         stageContext.text = PlaceContext[targetSceneName];
         
@@ -105,8 +111,27 @@ public class LoadingSceneManager : MonoBehaviour
                 
                 // 100% 표시
                 if (progressBar != null)
+                {
                     progressBar.value = 1f;
+                    progressBar.gameObject.SetActive(false);
+                }
+
+                if (clickToContinueText != null)
+                {
+                    clickToContinueText.gameObject.SetActive(true);
+                }
                 
+                // 마우스 왼쪽 버튼(0번) 입력을 대기
+                while (!Input.GetMouseButtonDown(0))
+                {
+                    yield return null; 
+                }    
+                
+                if (clickToContinueText != null)
+                {
+                    clickToContinueText.gameObject.SetActive(false);
+                }
+
                 Initiate.Fade(targetSceneName, Color.black, 1.0f);
                 yield break;
             }

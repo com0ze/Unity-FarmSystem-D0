@@ -8,6 +8,8 @@ public class ButtonFunc : MonoBehaviour
     private PlayerController pc;
     private string StartName = "StartStage";
     private string MainName = "Boot";
+    [SerializeField]
+    private GameObject SettingCanvas;
     
     public void LoadStart()
     {
@@ -40,5 +42,15 @@ public class ButtonFunc : MonoBehaviour
     public void Kil()
     {
         pc.KillGame();
+    }
+
+    public void OpenSetting()
+    {
+        SettingCanvas.SetActive(true);
+    }
+
+    public void CloseSetting()
+    {
+        SettingCanvas.SetActive(false);
     }
 }

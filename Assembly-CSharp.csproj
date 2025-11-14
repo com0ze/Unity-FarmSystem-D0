@@ -52,6 +52,7 @@
     <Compile Include="Assets\Scripts\GameManager\RewardData.cs" />
     <Compile Include="Assets\Scripts\Weapon\MeleeAttack.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
+    <Compile Include="Assets\Scripts\GameManager\SoundManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
     <Compile Include="Assets\Scripts\Weapon\SpinAttack.cs" />
     <Compile Include="Assets\Scripts\Weapon\Laser.cs" />
