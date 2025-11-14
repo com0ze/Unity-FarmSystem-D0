@@ -18,16 +18,17 @@ public enum WeaponID
 public class PlayerController : MonoBehaviour
 {
     public GameObject gamestopscreen;
-    public float health = 10.0f;
-    public int FullHealth = 10;
+
+    [Header("플레이어 스탯")]
+    public float health = 10.0f; // 현재 체력
+    public float FullHealth = 10.0f; // 최대 체력 (10개 x)
+
     public Image[] hearts = {};
     public Sprite fullHeart;
     public Sprite emptyHeart;
     public float speed = 2f;
 
     // 추가된 부분 11/14 김강현
-    [Header("플레이어 스탯")]
-    public float maxHealth = 100f; // 최대 체력
     public float damageMultiplier = 1.0f; // 데미지 배율
     // 여기까지 (11/14 김강현)
 
@@ -270,12 +271,13 @@ public class PlayerController : MonoBehaviour
 
 
     //추가된 부분 11/14 김강현
+    
     //최대 체력 증가 함수
     public void IncreaseMaxHealth(float amount)
     {
-        maxHealth += amount;
-        health = maxHealth; // 체력 회복
-        Debug.Log("최대 체력 증가, 현재 체력 : " + maxHealth);
+        FullHealth += amount;
+        health = FullHealth; // 체력 회복
+        Debug.Log("최대 체력 증가, 현재 체력 : " + FullHealth);
     }
 
     //데미지 배율 증가 함수

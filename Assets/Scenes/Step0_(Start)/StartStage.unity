@@ -2314,7 +2314,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   gamestopscreen: {fileID: 1521796693}
   health: 3
-  FullHealth: 5
+  FullHealth: 3
   hearts:
   - {fileID: 508646728}
   - {fileID: 1416296211}
@@ -2329,7 +2329,6 @@ MonoBehaviour:
   fullHeart: {fileID: -205270267638800340, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
   emptyHeart: {fileID: 7904136456745960365, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
   speed: 2
-  maxHealth: 100
   damageMultiplier: 1
   currentWeaponState: 2
   UnarmedScript: {fileID: 494557989}
