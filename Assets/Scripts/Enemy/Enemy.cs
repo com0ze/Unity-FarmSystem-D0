@@ -8,9 +8,19 @@ public class Enemy : MonoBehaviour
     public float stopDistance;
     private Transform target;
     [Header("적 능력치")]
-    public int health = 100;
+    [SerializeField] int health, maxHealth = 100;
+
+    [SerializeField] HealthBar healthBar;
+
+    private void Awake()
+    {
+        healthBar = GetComponentInChildren<HealthBar>();
+    }
+
     private void Start()
     {
+        health = maxHealth;
+        healthBar.UpdateHealthBar(health, maxHealth);
         target = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
     }
     private void Update()
@@ -23,8 +33,10 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(int damage)
     {
         health -= damage;
-        // 체력 0 이하면 파괴
+        healthBar.UpdateHealthBar(health, maxHealth);
         Debug.Log("enemy의 체력 : " + health);
+
+        // 체력 0 이하면 파괴
         if (health <= 0)
         {
             Destroy(gameObject);
