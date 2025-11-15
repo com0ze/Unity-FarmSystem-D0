@@ -95,8 +95,7 @@ public class Flask : MonoBehaviour
             Debug.LogError(hitboxPrefab.name + " 프리팹에 알맞는 스크립트가 없습니다!");
         }
 
-        //Destroy(hitboxGO, 1f);
-        
+        Destroy(hitboxGO, 1.0f);
         Destroy(flaskDestroy);
     }
 }
