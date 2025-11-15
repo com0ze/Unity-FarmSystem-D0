@@ -3,12 +3,13 @@ using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using Unity.Mathematics;
 using System.Collections;
+using Unity.Mathematics;
 
 public class LPortal : MonoBehaviour
 {
     private Gamemanager gm;
+    private StageManager sm;
     public GameObject LCanvas;
     [HideInInspector]
     public string NextMap;
@@ -19,8 +20,9 @@ public class LPortal : MonoBehaviour
     void Start()
     {
         gm = FindFirstObjectByType<Gamemanager>();
-        NextMap = gm.Llist[gm.n];
-        gm.Llist.RemoveAt(gm.n);
+        sm = FindFirstObjectByType<StageManager>();
+        NextMap = gm.Llist[sm.n];
+        gm.Llist.RemoveAt(sm.n);
     }
     void Update()
     {

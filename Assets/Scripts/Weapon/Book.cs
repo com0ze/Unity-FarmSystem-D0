@@ -54,7 +54,7 @@ public class Book : MonoBehaviour
 
         if (hitboxScript != null)
         {
-            hitboxScript.Initialize(damage);
+            hitboxScript.Initialize(damage, player.damageMultiplier);
 
         }
         else

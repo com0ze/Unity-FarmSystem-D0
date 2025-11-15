@@ -24,13 +24,13 @@ public class LoadingSceneManager : MonoBehaviour
     };
     private Dictionary<string, string> PlaceContext = new()
     {
-        ["S1_L0(Field)"] = "설명 써주세요",
-        ["S1_L1(Class)"] = "설명 써주세요",
-        ["S1_L2(Library)"] = "설명 써주세요",
-        ["S1_R0(Field)"] = "설명 써주세요",
-        ["S1_R1(Class)"] = "설명 써주세요",
-        ["S1_R2(Library)"] = "설명 써주세요",
-        ["StartStage"] = "알 수 없습니다",
+        ["S1_L0(Field)"] = "바람이 불지 않는데 흙먼지가 스르륵 일어난다",
+        ["S1_L1(Class)"] = "책상들은 누가 앉아 있었던 듯 어수선하게 어긋나 있다",
+        ["S1_L2(Library)"] = "조용하지만 책장 사이에서 누군가 속삭이는 소리가 들리는 듯하다",
+        ["S1_R0(Field)"] = "걷고 있어도 제자리인 듯한 섬뜩한 느낌이 든다",
+        ["S1_R1(Class)"] = "배움엔 끝이 없다고 하였던가, 걷고 걸어도 끝은 보이지 않는다",
+        ["S1_R2(Library)"] = "책장의 그림자가 사람 형상처럼 길게 뻗어 있다",
+        ["StartStage"] = "알 수 없다",
         ["Boot"] = " "
     };
     [Header("UI 요소")]

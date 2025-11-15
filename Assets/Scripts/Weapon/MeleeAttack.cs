@@ -5,10 +5,14 @@ public class MeleeAttack : MonoBehaviour
     public float destroyAfterTime = 0.2f; // Prefab 사라지는 시간
     
     private int Curdamage;                 // 데미지
+    private float damageMultiplier = 1.0f;
 
-    public void Initialize(int damageFromWeapon)
+    private PlayerController player;
+
+    public void Initialize(int damageFromWeapon, float multiplierFromPlayer)
     {
         Curdamage = damageFromWeapon;
+        damageMultiplier = multiplierFromPlayer;
     }
 
     void Start()
@@ -25,7 +29,8 @@ public class MeleeAttack : MonoBehaviour
             Enemy enemyScript = other.GetComponent<Enemy>();
             if (enemyScript != null)
             {
-                enemyScript.TakeDamage(Curdamage);
+                int finalDamage = Mathf.RoundToInt(Curdamage * damageMultiplier);
+                enemyScript.TakeDamage(finalDamage);
             }
         }
     }

@@ -9,6 +9,7 @@ using System.Collections;
 public class RPortal : MonoBehaviour
 {
     private Gamemanager gm;
+    private StageManager sm;
     public GameObject RCanvas;
     [HideInInspector]
     public string NextMap;
@@ -19,8 +20,9 @@ public class RPortal : MonoBehaviour
     void Start()
     {
         gm = FindFirstObjectByType<Gamemanager>();
-        NextMap = gm.Rlist[gm.n];
-        gm.Rlist.RemoveAt(gm.n);
+        sm = FindFirstObjectByType<StageManager>();
+        NextMap = gm.Rlist[sm.n];
+        gm.Rlist.RemoveAt(sm.n);
     }
     void Update()
     {

@@ -2,13 +2,15 @@ using UnityEngine;
 
 public class RangeKeepAttack : MonoBehaviour
 {
-    private int Curdamage; 
+    private int Curdamage;
+    private  float damageMultiplier = 1.0f;
     private float DealTime;
     private Enemy enemyScript;
-    public void Initialize(int damageFromWeapon, float dealtime)
+    public void Initialize(int damageFromWeapon, float dealtime, float multiplierFromPlayer)
     {
         Curdamage = damageFromWeapon;
         DealTime = dealtime;
+        damageMultiplier = multiplierFromPlayer;
     }
 
     void OnTriggerStay2D(Collider2D other)
@@ -18,7 +20,8 @@ public class RangeKeepAttack : MonoBehaviour
             enemyScript = other.GetComponent<Enemy>();
             if (enemyScript != null)
             {
-                StartCoroutine(enemyScript.KeepTakeDamage(DealTime, Curdamage));
+                int finalDamage = Mathf.RoundToInt(Curdamage * damageMultiplier);
+                StartCoroutine(enemyScript.KeepTakeDamage(DealTime, finalDamage));
             }
         }
     }

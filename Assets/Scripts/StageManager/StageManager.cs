@@ -6,11 +6,22 @@ public class StageManager : MonoBehaviour
     [Header("스테이지 설정")]
     public bool isLimitedStage = true; // true: 유한맵 (적 전부 처치), false: 무한맵 (시간 제한)
     public float timeLimit = 30f; // 무한맵 제한 시간
-    
+    public int n;
     private bool stageClear = false;
     private bool portalSpawned = false;
     private float stageStartTime;
-    
+    private Gamemanager gm;
+    void Awake()
+    {
+        // 사용자 설정
+        float savedVolume = PlayerPrefs.GetFloat("MasterVolume", 1.0f);
+        AudioListener.volume = savedVolume;
+        float savedBrightness = PlayerPrefs.GetFloat("MasterBrigtness", 1.0f);
+        AudioListener.volume = savedBrightness;
+
+        gm = FindAnyObjectByType<Gamemanager>();
+        n = Random.Range(0, gm.Llist.Count);
+    }
     void Start()
     {
         stageStartTime = Time.time;

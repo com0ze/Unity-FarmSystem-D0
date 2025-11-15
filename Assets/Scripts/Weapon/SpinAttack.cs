@@ -6,14 +6,16 @@ public class SpinAttack : MonoBehaviour
     [Header("공격 설정")]
     public float hitCooldown = 0.5f; // 데미지 틱 : 0.5초
 
-    private int damage = 1;
+    private int Curdamage = 1;
+    private float damageMultiplier = 1.0f;
 
     private Dictionary<Collider2D, float> hitEnemies = new Dictionary<Collider2D, float>();
 
     
-    public void Initialize(int damageFromWeapon)
+    public void Initialize(int damageFromWeapon, float multiplierFromPlayer)
     {
-        this.damage = damageFromWeapon;
+        Curdamage = damageFromWeapon;
+        damageMultiplier = multiplierFromPlayer;
     }
 
     void OnEnable()
@@ -44,7 +46,8 @@ public class SpinAttack : MonoBehaviour
         Enemy enemyScript = other.GetComponent<Enemy>();
         if (enemyScript != null)
         {
-            enemyScript.TakeDamage(this.damage);
+            int finalDamage = Mathf.RoundToInt(Curdamage * damageMultiplier);
+            enemyScript.TakeDamage(finalDamage);
         }
 
         hitEnemies[other] = Time.time;

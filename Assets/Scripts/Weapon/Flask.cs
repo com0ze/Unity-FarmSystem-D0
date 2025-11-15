@@ -88,15 +88,14 @@ public class Flask : MonoBehaviour
         RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
         if (hitboxScript != null)
         {
-            hitboxScript.Initialize(damage, DealTime);
+            hitboxScript.Initialize(damage, DealTime, player.damageMultiplier);
         }
         else
         {
             Debug.LogError(hitboxPrefab.name + " 프리팹에 알맞는 스크립트가 없습니다!");
         }
 
-        Destroy(hitboxGO, 1f);
-        
+        Destroy(hitboxGO, 1.0f);
         Destroy(flaskDestroy);
     }
 }
