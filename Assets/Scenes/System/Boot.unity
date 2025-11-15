@@ -436,7 +436,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2684171464980007726, guid: 929c1762b4e433348aa68df1d76602ed, type: 3}
+  m_Sprite: {fileID: -6513743853152151312, guid: 847093f9872d90c438077fd751d2d3bb, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -512,7 +512,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uAC8C\uC784 \uC81C\uBAA9"
+  m_text: D(ead)0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5f2c8670b55ae24a8336b366cc50fe9, type: 2}
   m_sharedMaterial: {fileID: -4498400845510805917, guid: c5f2c8670b55ae24a8336b366cc50fe9, type: 2}

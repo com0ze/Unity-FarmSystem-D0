@@ -133,7 +133,6 @@ namespace Pathfinding {
 
 		/// <summary>Initiate a check for updates now, regardless of when the last check was done</summary>
 		public static void CheckForUpdatesNow () {
-			return;
 			lastUpdateCheck = System.DateTime.UtcNow.AddDays(-5);
 
 			// Remove the callback if it already exists
@@ -148,7 +147,6 @@ namespace Pathfinding {
 		/// Should be called from EditorApplication.update
 		/// </summary>
 		static void UpdateCheckLoop () {
-			return;
 			// Go on until the update check has been completed
 			if (!CheckForUpdates()) {
 				EditorApplication.update -= UpdateCheckLoop;
@@ -161,6 +159,7 @@ namespace Pathfinding {
 		/// Returns: True if an update check is progressing (WWW request)
 		/// </summary>
 		static bool CheckForUpdates () {
+			// Disable update checking
 			return false;
 			if (updateCheckDownload != null && updateCheckDownload.isDone) {
 				if (!string.IsNullOrEmpty(updateCheckDownload.error)) {

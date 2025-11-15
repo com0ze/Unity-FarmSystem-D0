@@ -1,25 +1,17 @@
 using UnityEngine;
 using System.Collections;
 using Unity.Mathematics;
+using Pathfinding;
 
 public class Enemy : MonoBehaviour
 {
-    public float speed;
-    public float stopDistance;
-    private Transform target;
     [Header("적 능력치")]
     public int health = 100;
-    private void Start()
-    {
-        target = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
-    }
-    private void Update()
-    {
-        if (Vector2.Distance(transform.position, target.position) > stopDistance)
-        {
-            transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
-        }
-    }
+    void Start() 
+{
+    GameObject player = GameObject.FindGameObjectWithTag("Player");
+    GetComponent<AIDestinationSetter>().target = player.transform;
+}
     public void TakeDamage(int damage)
     {
         health -= damage;
