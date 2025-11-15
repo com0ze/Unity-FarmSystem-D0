@@ -58,7 +58,7 @@ void Update()
 
         if (hitboxScript != null)
         {
-            hitboxScript.Initialize(this.damage);
+            hitboxScript.Initialize(this.damage, player.damageMultiplier);
         }
         else
         {

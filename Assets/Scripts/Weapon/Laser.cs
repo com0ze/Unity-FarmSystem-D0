@@ -80,7 +80,7 @@ public class Laser : MonoBehaviour
 
         if (hitboxScript != null)
         {
-            hitboxScript.Initialize(damage, DealTime);
+            hitboxScript.Initialize(damage, DealTime, player.damageMultiplier);
         }
         else
         {

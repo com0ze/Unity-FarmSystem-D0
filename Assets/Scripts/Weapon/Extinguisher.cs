@@ -22,10 +22,11 @@ public class Extinguisher : MonoBehaviour
     private SpinAttack spinHitboxScript;
     
     private GameObject smokeHitboxObject_Child; 
+    private PlayerController player;
 
     void Awake()
     {
-        
+        player = GetComponent<PlayerController>();
     }
 
     void OnEnable()
@@ -49,7 +50,7 @@ public class Extinguisher : MonoBehaviour
         spinHitboxScript = smokeHitboxObject_Child.GetComponent<SpinAttack>();
         if (spinHitboxScript != null)
         {
-            spinHitboxScript.Initialize(this.damage);
+            spinHitboxScript.Initialize(this.damage, player.damageMultiplier);
         }
 
         smokeHitboxObject_Child.SetActive(false);
