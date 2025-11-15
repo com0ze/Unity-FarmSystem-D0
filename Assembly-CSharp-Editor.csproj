@@ -1419,9 +1419,7 @@
   <ItemGroup>
     <ProjectReference Include="Assembly-CSharp.csproj" />
     <ProjectReference Include="AstarPathfindingProject.csproj" />
-    <ProjectReference Include="NavMeshPlus.csproj" />
     <ProjectReference Include="PackageToolsEditor.csproj" />
-    <ProjectReference Include="NavMeshPlusEditor.csproj" />
     <ProjectReference Include="AstarPathfindingProjectEditor.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

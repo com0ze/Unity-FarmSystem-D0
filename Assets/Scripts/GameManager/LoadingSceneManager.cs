@@ -23,25 +23,31 @@ public class LoadingSceneManager : MonoBehaviour
     };
     private Dictionary<string, string> PlaceContext = new()
     {
-        ["S1_L0(Field)"] = "설명 써주세요",
-        ["S1_L1(Class)"] = "설명 써주세요",
-        ["S1_L2(Library)"] = "설명 써주세요",
-        ["S1_R0(Field)"] = "설명 써주세요",
-        ["S1_R1(Class)"] = "설명 써주세요",
-        ["S1_R2(Library)"] = "설명 써주세요",
-        ["StartStage"] = "알 수 없습니다",
+        ["S1_L0(Field)"] = "바람이 불지 않는데 흙먼지가 스르륵 일어난다",
+        ["S1_L1(Class)"] = "책상들은 누가 앉아 있었던 듯 어수선하게 어긋나 있다",
+        ["S1_L2(Library)"] = "조용하지만 책장 사이에서 누군가 속삭이는 소리가 들리는 듯하다",
+        ["S1_R0(Field)"] = "걷고 있어도 제자리인 듯한 섬뜩한 느낌이 든다",
+        ["S1_R1(Class)"] = "배움엔 끝이 없다고 하였던가, 걷고 걸어도 끝은 보이지 않는다",
+        ["S1_R2(Library)"] = "책장의 그림자가 사람 형상처럼 길게 뻗어 있다",
+        ["StartStage"] = "알 수 없다",
         ["Boot"] = " "
     };
     [Header("UI 요소")]
     public Slider progressBar; // 로딩바
     public TextMeshProUGUI stageNameText; // 다음 스테이지 이름
     public TextMeshProUGUI stageContext; // 스테이지 설명
-    
+    public TextMeshProUGUI clickToContinueText; // 클릭하여 이동
+
     [Header("최소 로딩 시간 (초)")]
     public float minimumLoadTime = 2f; // 최소 로딩 화면 표시 시간
     
     void Start()
     {
+        if (clickToContinueText != null)
+        {
+            clickToContinueText.gameObject.SetActive(false);
+        }
+
         stageNameText.text = PlaceList[targetSceneName];
         stageContext.text = PlaceContext[targetSceneName];
         
@@ -105,8 +111,27 @@ public class LoadingSceneManager : MonoBehaviour
                 
                 // 100% 표시
                 if (progressBar != null)
+                {
                     progressBar.value = 1f;
+                    progressBar.gameObject.SetActive(false);
+                }
+
+                if (clickToContinueText != null)
+                {
+                    clickToContinueText.gameObject.SetActive(true);
+                }
                 
+                // 마우스 왼쪽 버튼(0번) 입력을 대기
+                while (!Input.GetMouseButtonDown(0))
+                {
+                    yield return null; 
+                }    
+                
+                if (clickToContinueText != null)
+                {
+                    clickToContinueText.gameObject.SetActive(false);
+                }
+
                 Initiate.Fade(targetSceneName, Color.black, 1.0f);
                 yield break;
             }

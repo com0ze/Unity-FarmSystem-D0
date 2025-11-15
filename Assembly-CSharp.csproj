@@ -56,12 +56,12 @@
     <Compile Include="Assets\Scripts\Weapon\SpinAttack.cs" />
     <Compile Include="Assets\Scripts\Weapon\Laser.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
+    <Compile Include="Assets\Scripts\GameManager\SettingController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
     <Compile Include="Assets\Scripts\StageManager\LPortal.cs" />
     <Compile Include="Assets\Simple Scene Fade Load System\Scripts\Initiate.cs" />
-    <Compile Include="Assets\Scripts\StageManager\StartScene.cs" />
     <Compile Include="Assets\Auto Letterbox\Util.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
@@ -73,6 +73,7 @@
     <Compile Include="Assets\Scripts\Weapon\RangeKeepAttack.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\Scripts\DontDestroy\ThisObjLivesTroughNextScene.cs" />
+    <Compile Include="Assets\Scripts\GameManager\UIManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
@@ -93,7 +94,6 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
     <Compile Include="Assets\Scripts\StageManager\StageManager.cs" />
     <Compile Include="Assets\Scripts\GameManager\Gamemanager.cs" />
-    <Compile Include="Assets\Scripts\GameManager\GameStart.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
     <Compile Include="Assets\Scripts\Camera\VirtualCameraSetup.cs" />
@@ -1448,9 +1448,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="AstarPathfindingProject.csproj" />
-    <ProjectReference Include="NavMeshPlus.csproj" />
     <ProjectReference Include="PackageToolsEditor.csproj" />
-    <ProjectReference Include="NavMeshPlusEditor.csproj" />
     <ProjectReference Include="AstarPathfindingProjectEditor.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
