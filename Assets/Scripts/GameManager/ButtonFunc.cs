@@ -8,9 +8,9 @@ public class ButtonFunc : MonoBehaviour
     private PlayerController pc;
     private string StartName = "StartStage";
     private string MainName = "Boot";
-    [SerializeField]
+    public static ButtonFunc Instance;
     private GameObject SettingCanvas;
-    
+
     public void LoadStart()
     {
         LoadingSceneManager.targetSceneName = StartName;
@@ -27,6 +27,8 @@ public class ButtonFunc : MonoBehaviour
     void Start()
     {
         pc = FindFirstObjectByType<PlayerController>();
+        SettingCanvas = GameObject.Find("SettingCanvas");
+        SettingCanvas.SetActive(false);
     }
     
     public void Con()
@@ -44,13 +46,8 @@ public class ButtonFunc : MonoBehaviour
         pc.KillGame();
     }
 
-    public void OpenSetting()
+    public void ToggleSettings()
     {
-        SettingCanvas.SetActive(true);
-    }
-
-    public void CloseSetting()
-    {
-        SettingCanvas.SetActive(false);
+        SettingCanvas.SetActive(!SettingCanvas.activeSelf);
     }
 }

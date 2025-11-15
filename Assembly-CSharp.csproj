@@ -95,6 +95,7 @@
     <Compile Include="Assets\Scripts\StageManager\StageManager.cs" />
     <Compile Include="Assets\Scripts\GameManager\Gamemanager.cs" />
     <Compile Include="Assets\Scripts\GameManager\GameStart.cs" />
+    <Compile Include="Assets\Scripts\GameManager\SettingStart.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
     <Compile Include="Assets\Scripts\Camera\VirtualCameraSetup.cs" />
@@ -111,6 +112,7 @@
     <Compile Include="Assets\Scripts\Weapon\Unarmed.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scripts\Weapon\Umbrella.cs" />
+    <Compile Include="Assets\Scripts\GameManager\ForSetting.cs" />
     <Compile Include="Assets\Simple Scene Fade Load System\Scripts\Fader.cs" />
   </ItemGroup>
   <ItemGroup>
