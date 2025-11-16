@@ -34,7 +34,6 @@ public class PlayerController : MonoBehaviour
 
     //추가된 부분 (김강현 11/8)
     [Header("무기 상태 ")]
-
     public WeaponID currentWeaponState = WeaponID.Unarmed;
     private WeaponID previousWeaponState;
     private SpriteRenderer spriteRenderer;
@@ -67,6 +66,16 @@ public class PlayerController : MonoBehaviour
 
     private static PlayerController instance;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip damageClip;
+
+    // --- [수정된 부분 1] ---
+    // 물리 이동을 위한 변수 추가
+    private Rigidbody2D rb;
+    private Vector2 movementInput; 
+    // -----------------------
+
     void Awake()
     {
         // 버그 수정
@@ -89,6 +98,21 @@ public class PlayerController : MonoBehaviour
         }
         
         spriteRenderer = GetComponent<SpriteRenderer>();
+
+        // --- [수정된 부분 2] ---
+        // Rigidbody 컴포넌트 가져오기
+        rb = GetComponent<Rigidbody2D>();
+        // AudioSource 설정 (Inspector에 할당하지 않은 경우 자동으로 추가)
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+                audioSource.playOnAwake = false;
+            }
+        }
+        // -----------------------
     }
 
     //추가된 부분 (김강현 11/8)
@@ -150,12 +174,14 @@ public class PlayerController : MonoBehaviour
         if (kb == null)
             return;
 
-        // WASD 입력 벡터 구성
+        // --- [수정된 부분 3] ---
+        // WASD 입력 벡터 구성 (입력만 받고 이동은 X)
         Vector2 input = Vector2.zero;
         if (kb.wKey.isPressed) input.y += 1f;
         if (kb.sKey.isPressed) input.y -= 1f;
         if (kb.aKey.isPressed) input.x -= 1f;
         if (kb.dKey.isPressed) input.x += 1f;
+        // -----------------------
 
         // 일시정지 메뉴
         if (kb.escapeKey.wasPressedThisFrame)
@@ -166,13 +192,15 @@ public class PlayerController : MonoBehaviour
                 Continue();
         }
 
-
         // 대각선 속도 보정
         if (input.sqrMagnitude > 1f) input = input.normalized;
 
-        // 이동 (월드 기준)
-        Vector3 delta = new Vector3(input.x, input.y, 0f) * speed * Time.deltaTime;
-        transform.Translate(delta, Space.World);
+        // --- [수정된 부분 4] ---
+        // 입력값을 FixedUpdate에서 사용할 수 있도록 변수에 저장
+        movementInput = input;
+        
+        // ❌ 삭제된 부분: transform.Translate(delta, Space.World);
+        // -----------------------
 
         if (Mathf.Abs(input.x) > Mathf.Abs(input.y))
         {
@@ -188,18 +216,47 @@ public class PlayerController : MonoBehaviour
             else
                 spriteRenderer.sprite = downSprite;
         }
-
-        // 캐릭터 화면에 가두기
-        Camera currentCam = Camera.main;
-        Vector3 vp = currentCam.WorldToViewportPoint(transform.position);
-        vp.x = Mathf.Clamp01(vp.x);
-        vp.y = Mathf.Clamp01(vp.y);
-        transform.position = currentCam.ViewportToWorldPoint(vp);
     }
+
+    // --- [수정된 부분 5] ---
+    // 물리 이동을 위한 FixedUpdate 추가
+    void FixedUpdate()
+    {
+        // Rigidbody를 이용해 이동 (벽에 막힘)
+        if (rb != null)
+        {
+            Vector2 newPosition = rb.position + movementInput * speed * Time.fixedDeltaTime;
+            
+            // 캐릭터 화면에 가두기 (Rigidbody 위치로)
+            Camera currentCam = Camera.main;
+            if (currentCam != null)
+            {
+                Vector3 vp = currentCam.WorldToViewportPoint(newPosition);
+                vp.x = Mathf.Clamp01(vp.x);
+                vp.y = Mathf.Clamp01(vp.y);
+                newPosition = currentCam.ViewportToWorldPoint(vp);
+            }
+            
+            rb.MovePosition(newPosition);
+        }
+    }
+    // -----------------------
 
     void TakeDamage(float value)
     {
         health -= value;
+        // 데미지 소리 재생
+        if (damageClip != null)
+        {
+            if (audioSource != null)
+            {
+                audioSource.PlayOneShot(damageClip);
+            }
+            else
+            {
+                AudioSource.PlayClipAtPoint(damageClip, transform.position);
+            }
+        }
         Debug.Log("player의 체력 : " + health);
     }
 
@@ -212,7 +269,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D coll)
+    void OnTriggerEnter2D(Collider2D coll)
     {
         if (coll.gameObject.CompareTag("Enemy"))
         {
@@ -223,7 +280,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void OnCollisionExit2D(Collision2D coll)
+    void OnTriggerExit2D(Collider2D coll)
     {
         if (coll.gameObject.CompareTag("Enemy"))
         {

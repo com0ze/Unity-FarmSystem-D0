@@ -18,6 +18,7 @@ public class LoadingSceneManager : MonoBehaviour
         ["S1_R0(Field)"] = "끝없는 운동장",
         ["S1_R1(Class)"] = "끝없는 강의실",
         ["S1_R2(Library)"] = "끝없는 도서관",
+        ["Boss0"] = "교수님",
         ["StartStage"] = "미지의 공간",
         ["Boot"] = " "
     };
@@ -29,6 +30,7 @@ public class LoadingSceneManager : MonoBehaviour
         ["S1_R0(Field)"] = "걷고 있어도 제자리인 듯한 섬뜩한 느낌이 든다",
         ["S1_R1(Class)"] = "배움엔 끝이 없다고 하였던가, 걷고 걸어도 끝은 보이지 않는다",
         ["S1_R2(Library)"] = "책장의 그림자가 사람 형상처럼 길게 뻗어 있다",
+        ["Boss0"] = "화가 잔뜩 나셨다",
         ["StartStage"] = "알 수 없다",
         ["Boot"] = " "
     };
@@ -80,16 +82,13 @@ public class LoadingSceneManager : MonoBehaviour
     
     IEnumerator LoadSceneAsync()
     {
-        // Destroy가 실제로 적용되도록 한 프레임 대기
         yield return null;
         
         float startTime = Time.time;
         
-        // 비동기 씬 로딩 시작
         AsyncOperation operation = SceneManager.LoadSceneAsync(targetSceneName);
-        operation.allowSceneActivation = false; // 로딩 완료 후 자동 활성화 방지
+        operation.allowSceneActivation = false;
         
-        // 로딩 진행
         while (!operation.isDone)
         {
             float progress = Mathf.Clamp01(operation.progress / 0.9f); // 0~1로 정규화 (0.9 = 90%)

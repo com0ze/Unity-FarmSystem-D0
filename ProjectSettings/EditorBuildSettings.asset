@@ -12,29 +12,29 @@ EditorBuildSettings:
     path: Assets/Scenes/System/Loading.unity
     guid: 7c3457773a155e24aba6c4ae72d242e3
   - enabled: 1
+    path: Assets/Scenes/Left/Step1/S1_L0(Field).unity
+    guid: f6c4a29dbe836c04cb41beb06b22debf
+  - enabled: 1
+    path: Assets/Scenes/Left/Step1/S1_L1(Class).unity
+    guid: db68957c36faeed4982c7afbe9a670da
+  - enabled: 1
+    path: Assets/Scenes/Left/Step1/S1_L2(Library).unity
+    guid: 0286d823c55bfb44f8ba84ff4e2dd960
+  - enabled: 1
+    path: Assets/Scenes/Right/Step1/S1_R0(Field).unity
+    guid: 9098b8f17e2c7d04bbed4b38eae0e7f5
+  - enabled: 1
+    path: Assets/Scenes/Right/Step1/S1_R1(Class).unity
+    guid: a205ee07323c02447bdbc3406179c42a
+  - enabled: 1
+    path: Assets/Scenes/Right/Step1/S1_R2(Library).unity
+    guid: a4d2977ef1d80544e98518e887b8c151
+  - enabled: 1
     path: Assets/Scenes/Step0_(Start)/StartStage.unity
     guid: b88b8bef6bd1b7045b543014163db27e
   - enabled: 1
-    path: Assets/Scenes/Left/Step1/S1_L0(Field).unity
-    guid: 08b2d10e1d84d2244b1ed62be8152db7
-  - enabled: 1
-    path: Assets/Scenes/Left/Step1/S1_L1(Class).unity
-    guid: 0286d823c55bfb44f8ba84ff4e2dd960
-  - enabled: 1
-    path: Assets/Scenes/Left/Step1/S1_L2(Library).unity
-    guid: 4ee9a653b6cfbb74397d7db52c7640e7
-  - enabled: 1
-    path: Assets/Scenes/Right/Step1/S1_R0.unity
-    guid: c82d323fb6bc8fe43b5acf41275a092f
-  - enabled: 1
-    path: Assets/Scenes/Right/Step1/S1_R1.unity
-    guid: 127c3e4107399ec4fbdd7caf07af1e85
-  - enabled: 1
-    path: Assets/Scenes/Right/Step1/S1_R2.unity
-    guid: d8267485eac877a4aa46140ddfaee6bc
-  - enabled: 1
     path: Assets/Scenes/Boss/Boss0.unity
-    guid: f5a9aebc82108d34a8ea8e0b398d92cc
+    guid: e3fc1abe9828a0944bc7b0e30e7575db
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

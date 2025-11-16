@@ -6,7 +6,6 @@ public class RangeSuddenAttack : MonoBehaviour
     private int Curdamage;
     private float damageMultiplier = 1.0f;
 
-    private Enemy enemyScript;
     public void Initialize(int damageFromWeapon, float multiplierFromPlayer)
     {
         Curdamage = damageFromWeapon;
@@ -17,7 +16,7 @@ public class RangeSuddenAttack : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            enemyScript = other.GetComponent<Enemy>();
+            Enemy enemyScript = other.GetComponent<Enemy>();
             if (enemyScript != null)
             {
                 int finalDamage = Mathf.RoundToInt(Curdamage * damageMultiplier);

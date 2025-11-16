@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Linq;
 using System.Collections;
+using UnityEngine.UI;
 
 public class Gamemanager : MonoBehaviour
 {
@@ -123,8 +124,60 @@ public class Gamemanager : MonoBehaviour
     // 사망 페이드
     IEnumerator ShowDeathScreen()
     {
+        // 플레이어와 모든 적의 움직임 멈추기
+        StopAllGameplayMovement();
+        
+        // DeathScreen의 CanvasGroup 가져오기 (없으면 추가)
+        CanvasGroup canvasGroup = DeathScreen.GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+        {
+            canvasGroup = DeathScreen.AddComponent<CanvasGroup>();
+        }
+        
+        // 초기 알파값 0으로 설정
+        canvasGroup.alpha = 0f;
         DeathScreen.SetActive(true);
-        yield return null;
+        
+        // 페이드 인 효과 (1초 동안)
+        float fadeTime = 1.0f;
+        float elapsedTime = 0f;
+        
+        while (elapsedTime < fadeTime)
+        {
+            elapsedTime += Time.deltaTime;
+            canvasGroup.alpha = Mathf.Lerp(0f, 1f, elapsedTime / fadeTime);
+            yield return null;
+        }
+        
+        canvasGroup.alpha = 1f;
+    }
+    
+    // 게임플레이 요소들의 움직임 멈추기
+    void StopAllGameplayMovement()
+    {
+        // 플레이어 비활성화
+        if (Player != null)
+        {
+            PlayerController pc = Player.GetComponent<PlayerController>();
+            if (pc != null) pc.enabled = false;
+            
+            Rigidbody2D rb = Player.GetComponent<Rigidbody2D>();
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+        }
+        
+        // 모든 적 비활성화
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (GameObject enemy in enemies)
+        {
+            Enemy enemyScript = enemy.GetComponent<Enemy>();
+            if (enemyScript != null) enemyScript.enabled = false;
+            
+            Pathfinding.AIPath aiPath = enemy.GetComponent<Pathfinding.AIPath>();
+            if (aiPath != null) aiPath.canMove = false;
+            
+            Rigidbody2D rb = enemy.GetComponent<Rigidbody2D>();
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+        }
     }
 
 
@@ -177,7 +230,7 @@ public class Gamemanager : MonoBehaviour
             case RewardType.Weapon:
                 playerController.ChangeWeapon(reward.weaponID);
                 currentWeaponID = reward.weaponID;
-                if (currentStageIndex == 1) // 스테이지가 1이면 무기 경로 (근거리 / 원거리 ) 확정됨
+                if (currentStageIndex == 1)
                 {
                     currentPath = meleeWeaponRewards.Contains(reward) ? WeaponPath.Melee : WeaponPath.Ranged;
                 }

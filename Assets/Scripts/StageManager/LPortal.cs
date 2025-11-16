@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using Unity.Mathematics;
+using TMPro;
 
 public class LPortal : MonoBehaviour
 {
@@ -21,8 +22,15 @@ public class LPortal : MonoBehaviour
     {
         gm = FindFirstObjectByType<Gamemanager>();
         sm = FindFirstObjectByType<StageManager>();
-        NextMap = gm.Llist[sm.n];
-        gm.Llist.RemoveAt(sm.n);
+        if (sm.n != 8759)
+        {
+            NextMap = gm.Llist[sm.n];
+            gm.Llist.RemoveAt(sm.n);
+        }
+        else
+        {
+            NextMap = "Boss0";
+        }
     }
     void Update()
     {
@@ -36,7 +44,6 @@ public class LPortal : MonoBehaviour
                 gm.OnRewardSelected(rewardToShow); // gm의 리워드 함수 호출
             }
             // 추가된 부분 끝
-            
             StartCoroutine(LoadNextScene());
         }
     }
@@ -67,9 +74,45 @@ public class LPortal : MonoBehaviour
             // 추가된 부분 11/14 김강현
             // 왼쪽 포탈에 보상 정보 저장
             if (Gamemanager.Instance != null)
-                rewardToShow = Gamemanager.Instance.leftPortalReward; 
+                rewardToShow = Gamemanager.Instance.leftPortalReward;
+            
+            // 보상 정보를 UI에 표시
+            if (temp != null && rewardToShow != null)
+            {
+                UpdateRewardUI(temp);
+            }
             // 여기까지 (11/14 김강현)
         }    
+    }
+    
+    void UpdateRewardUI(GameObject canvas)
+    {
+        // 캔버스에서 텍스트 찾기
+        TextMeshProUGUI rewardText = canvas.GetComponentInChildren<TextMeshProUGUI>();
+        UnityEngine.UI.Image rewardImage = canvas.GetComponentInChildren<UnityEngine.UI.Image>();
+        
+        if (rewardText != null)
+        {
+            string rewardInfo = "";
+            switch (rewardToShow.type)
+            {
+                case RewardType.Weapon:
+                    rewardInfo = $"{rewardToShow.displayName}";
+                    break;
+                case RewardType.Health:
+                    rewardInfo = $"{rewardToShow.displayName}\n+{rewardToShow.value}";
+                    break;
+                case RewardType.Damage:
+                    rewardInfo = $"{rewardToShow.displayName}\n+{rewardToShow.value * 100}%";
+                    break;
+            }
+            rewardText.text = rewardInfo;
+        }
+        
+        if (rewardImage != null && rewardToShow.icon != null)
+        {
+            rewardImage.sprite = rewardToShow.icon;
+        }
     }
 
     void OnTriggerExit2D(Collider2D collision)
