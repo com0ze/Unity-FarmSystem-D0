@@ -101,6 +101,16 @@ public class Gamemanager : MonoBehaviour
             DeadStop = true;
             StartCoroutine(ShowDeathScreen());
         }
+
+        // 보스 클리어 시 게임 완료 씬 전환
+        if (SceneManager.GetActiveScene().name == "Boss0")
+        {
+            GameObject[] bosses = GameObject.FindGameObjectsWithTag("Boss");
+            if (bosses.Length == 0)
+            {
+                SceneManager.LoadScene("GameComplete"); // 게임 완료 씬 이름에 맞게 변경
+            }
+        }
     }
     
     // 포탈 생성 (StageManager에서 호출)
