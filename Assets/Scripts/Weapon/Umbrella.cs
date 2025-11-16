@@ -10,6 +10,11 @@ public class Umbrella : MonoBehaviour
 
     private float lastAttackTime;
     private PlayerController player;
+    [SerializeField] private Animator umbrellaAnimator;
+    private const string ATTACK_TRIGGER_Up = "UmbrellaAttackUp";
+    private const string ATTACK_TRIGGER_Down = "UmbrellaAttackDown";
+    private const string ATTACK_TRIGGER_Right = "UmbrellaAttack";
+    private const string ATTACK_TRIGGER_Left = "UmbrellaAttackLeft";
 
     void Awake()
     {
@@ -36,10 +41,29 @@ public class Umbrella : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.RightArrow))
             attackDirection = Vector2.right;
 
-        if (attackDirection != Vector2.zero)
+        if (attackDirection == Vector2.up)
         {
             lastAttackTime = Time.timeSinceLevelLoad;
             PerformAttack(attackDirection);
+            umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Up);
+        }
+        if (attackDirection == Vector2.down)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformAttack(attackDirection);
+            umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Down);
+        }
+        if (attackDirection == Vector2.left)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformAttack(attackDirection);
+            umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Left);
+        }
+        if (attackDirection == Vector2.right)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformAttack(attackDirection);
+            umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Right);
         }
     }
     void PerformAttack(Vector2 attackDirection)
