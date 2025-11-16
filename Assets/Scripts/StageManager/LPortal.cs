@@ -94,9 +94,23 @@ public class LPortal : MonoBehaviour
         if (rewardText != null)
         {
             string rewardInfo = "";
+            string weaponInfo = "";
             switch (rewardToShow.type)
             {
                 case RewardType.Weapon:
+                    if (rewardToShow.displayName == "의자")
+                        weaponInfo = $"의자를 휘둘러 적에게 데미지를 가합니다";
+                    else if (rewardToShow.displayName == "소화기")
+                        weaponInfo = $"회전하면서 소화기를 분사하여 적에게 데미지를 가합니다";
+                    else if (rewardToShow.displayName == "우산")
+                        weaponInfo = $"우산으로 찔러 적에게 데미지를 가합니다";   
+                    else if (rewardToShow.displayName == "책")
+                        weaponInfo = $"책을 발사하여 적에게 데미지를 가합니다";
+                    else if (rewardToShow.displayName == "소화기")
+                        weaponInfo = $"레이저를 발사하여 지속적으로 적에게 데미지를 가합니다";
+                    else
+                        weaponInfo = $"플라스크를 던져 지속적으로 주변의 적에게 데미지를 가합니다";
+
                     rewardInfo = $"{rewardToShow.displayName}";
                     break;
                 case RewardType.Health:
@@ -106,7 +120,7 @@ public class LPortal : MonoBehaviour
                     rewardInfo = $"{rewardToShow.displayName}\n+{rewardToShow.value * 100}%";
                     break;
             }
-            rewardText.text = rewardInfo;
+            rewardText.text = $"{rewardInfo}\n\n{weaponInfo}";
         }
         
         if (rewardImage != null && rewardToShow.icon != null)
