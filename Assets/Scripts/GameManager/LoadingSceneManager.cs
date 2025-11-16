@@ -10,6 +10,7 @@ public class LoadingSceneManager : MonoBehaviour
 {
     public static string targetSceneName; // 로드할 목표 씬 이름
     public static bool shouldCleanDontDestroy = false; // 재시작 시에만 true
+    [SerializeField] private TextMeshProUGUI loadingText;
     private Dictionary<string, string> PlaceList = new()
     {
         ["S1_L0(Field)"] = "운동장",
@@ -92,7 +93,7 @@ public class LoadingSceneManager : MonoBehaviour
         while (!operation.isDone)
         {
             float progress = Mathf.Clamp01(operation.progress / 0.9f); // 0~1로 정규화 (0.9 = 90%)
-            
+            loadingText.text = $"Loading... {operation.progress * 100}%";
             // UI 업데이트
             if (progressBar != null)
                 progressBar.value = progress;

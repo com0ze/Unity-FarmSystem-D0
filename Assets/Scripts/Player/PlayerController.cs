@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
 
 //추가된 부분(김강현 11/8) : 무기 타입
 public enum WeaponID
@@ -18,6 +19,8 @@ public enum WeaponID
 public class PlayerController : MonoBehaviour
 {
     public GameObject gamestopscreen;
+    [SerializeField] private TextMeshProUGUI weaponText;
+    [SerializeField] private TextMeshProUGUI powerText;
 
     [Header("플레이어 스탯")]
     public float health = 10.0f; // 현재 체력
@@ -120,6 +123,8 @@ public class PlayerController : MonoBehaviour
     {
         previousWeaponState = currentWeaponState;
         ChangeWeapon(currentWeaponState);
+        UpdateWeaponText();
+        UpdatePowerText();
     }
     //여기까지(김강현 11/8)
 
@@ -347,6 +352,7 @@ public class PlayerController : MonoBehaviour
 
         currentWeaponState = newWeapon;
         previousWeaponState = newWeapon;
+        UpdateWeaponText();
     }
     //여기까지(김강현 11/8)
 
@@ -365,7 +371,18 @@ public class PlayerController : MonoBehaviour
     public void IncreaseDamageMultiplier(float amount)
     {
         damageMultiplier += amount;
+        UpdatePowerText();
         Debug.Log("데미지 배율 증가, 현재 데미지 배율 : " + damageMultiplier);
     }
     //여기까지(김강현 11/14)
+
+    public void UpdateWeaponText()
+    {
+        weaponText.text = $"현재 무기 : {currentWeaponState}";
+    }
+
+    public void UpdatePowerText()
+    {
+        powerText.text = $"공격력 : {damageMultiplier}";
+    }
 }

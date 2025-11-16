@@ -11,6 +11,11 @@ public class Chair : MonoBehaviour
 
     private float lastAttackTime;
     private PlayerController player; // 플레이어 정보 (위치 등)
+    [SerializeField] private Animator chairAnimator;
+    private const string ATTACK_TRIGGER_Up = "ChairAttackUp";
+    private const string ATTACK_TRIGGER_Down = "ChairAttackDown";
+    private const string ATTACK_TRIGGER_Right = "ChairAttack";
+    private const string ATTACK_TRIGGER_Left = "ChairAttackLeft";
 
     void Awake()
     {
@@ -20,10 +25,6 @@ public class Chair : MonoBehaviour
 
 void Update()
     {
-        var kb = Keyboard.current;
-        if (kb == null)
-            return;
-
         //쿨다운 체크
         if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
         {
@@ -32,20 +33,38 @@ void Update()
 
         Vector2 attackDirection = Vector2.zero;
 
-        if (kb.upArrowKey.wasPressedThisFrame) 
+        if (Input.GetKeyDown(KeyCode.UpArrow))
             attackDirection = Vector2.up;
-        else if (kb.downArrowKey.wasPressedThisFrame)
+        else if (Input.GetKeyDown(KeyCode.DownArrow))
             attackDirection = Vector2.down;
-        else if (kb.leftArrowKey.wasPressedThisFrame)
+        else if (Input.GetKeyDown(KeyCode.LeftArrow))
             attackDirection = Vector2.left;
-        else if (kb.rightArrowKey.wasPressedThisFrame)
+        else if (Input.GetKeyDown(KeyCode.RightArrow))
             attackDirection = Vector2.right;
-
-
-        if (attackDirection != Vector2.zero)
+        
+        if (attackDirection == Vector2.up)
         {
             lastAttackTime = Time.timeSinceLevelLoad;
             PerformAttack(attackDirection);
+            chairAnimator.SetTrigger(ATTACK_TRIGGER_Up);
+        }
+        if (attackDirection == Vector2.down)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformAttack(attackDirection);
+            chairAnimator.SetTrigger(ATTACK_TRIGGER_Down);
+        }
+        if (attackDirection == Vector2.right)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformAttack(attackDirection);
+            chairAnimator.SetTrigger(ATTACK_TRIGGER_Right);
+        }
+        if (attackDirection == Vector2.left)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformAttack(attackDirection);
+            chairAnimator.SetTrigger(ATTACK_TRIGGER_Left);
         }
     }
     void PerformAttack(Vector2 attackDirection)
