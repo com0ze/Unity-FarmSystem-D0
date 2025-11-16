@@ -475,7 +475,7 @@ MonoBehaviour:
   radius: 0.5
   height: 2
   canMove: 1
-  maxSpeed: 2
+  maxSpeed: 1.5
   gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
@@ -514,7 +514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.AIDestinationSetter
   version: 1
-  target: {fileID: 0}
+  target: {fileID: 8392717039820612233}
 --- !u!114 &-273036506455829052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -527,8 +527,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40e9d8cdf46374349be6edf1f054be77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
-  dashSpeed: 15
-  dashCooldown: 3
+  dashSpeed: 10
+  dashCooldown: 5
   dashDuration: 0.3
   viewportMargin: 0.05
 --- !u!1 &5159061230964665934

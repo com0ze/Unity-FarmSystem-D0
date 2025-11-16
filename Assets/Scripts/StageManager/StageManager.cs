@@ -149,11 +149,23 @@ public class StageManager : MonoBehaviour
     {
         if (isLimitedStage)
         {
-            // 유한맵 클리어 조건
-            GameObject enemy = GameObject.FindGameObjectWithTag("Enemy");
-            if (enemy == null)
+            // Boss0 씬이면 보스가 모두 죽었을 때 클리어
+            if (SceneManager.GetActiveScene().name == "Boss0")
             {
-                stageClear = true;
+                GameObject boss = GameObject.FindGameObjectWithTag("Boss");
+                if (boss == null)
+                {
+                    stageClear = true;
+                }
+            }
+            else
+            {
+                // 유한맵 클리어 조건: 일반 적 모두 처치
+                GameObject enemy = GameObject.FindGameObjectWithTag("Enemy");
+                if (enemy == null)
+                {
+                    stageClear = true;
+                }
             }
         }
         else

@@ -30,6 +30,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Right/Step1/S1_R2(Library).unity
     guid: a4d2977ef1d80544e98518e887b8c151
   - enabled: 1
+    path: Assets/Scenes/GameComplete.unity
+    guid: e6b6a7235d7ff4a4aa1c489df096696c
+  - enabled: 1
     path: Assets/Scenes/Step0_(Start)/StartStage.unity
     guid: b88b8bef6bd1b7045b543014163db27e
   - enabled: 1

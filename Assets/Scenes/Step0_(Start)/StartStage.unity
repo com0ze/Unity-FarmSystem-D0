@@ -2550,8 +2550,8 @@ MonoBehaviour:
   gamestopscreen: {fileID: 1521796693}
   weaponText: {fileID: 1036749631}
   powerText: {fileID: 1768347889}
-  health: 3
-  FullHealth: 3
+  health: 5
+  FullHealth: 5
   hearts:
   - {fileID: 508646728}
   - {fileID: 1416296211}
@@ -2565,7 +2565,7 @@ MonoBehaviour:
   - {fileID: 981528421}
   fullHeart: {fileID: -205270267638800340, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
   emptyHeart: {fileID: 7904136456745960365, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
-  speed: 2
+  speed: 1.8
   damageMultiplier: 1
   currentWeaponState: 0
   UnarmedScript: {fileID: 494557989}

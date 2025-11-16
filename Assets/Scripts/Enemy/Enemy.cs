@@ -79,6 +79,7 @@ public class Enemy : MonoBehaviour
         if (gameObject != null)
         {
             health -= damage;
+            healthBar.UpdateHealthBar(health, maxHealth);
             Debug.Log("enemy의 체력 : " + health);
             if (health <= 0)
                 Destroy(gameObject);

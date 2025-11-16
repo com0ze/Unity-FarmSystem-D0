@@ -1538,6 +1538,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1593576879}
     - target: {fileID: 2385176473845601369, guid: 8a7c96c8fef1113458262d2fdb847ce8, type: 3}
+      propertyPath: timeLimit
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2385176473845601369, guid: 8a7c96c8fef1113458262d2fdb847ce8, type: 3}
       propertyPath: timerText
       value: 
       objectReference: {fileID: 1593576878}
@@ -1624,16 +1628,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefabs:
-  - {fileID: 4671037082726054394, guid: c245936a888c4ae4d9a771488cb13267, type: 3}
   - {fileID: 4671037082726054394, guid: 3baea409a1111ca44a8e143e475d376c, type: 3}
   - {fileID: 4671037082726054394, guid: eb2eaa64f9ff1ad4ea09c48efe7456d9, type: 3}
   - {fileID: 4671037082726054394, guid: 640a9e767d6e05f4fbdc7285d47611a3, type: 3}
   - {fileID: 4671037082726054394, guid: 34f04e339f530294990b5d75f42a3c54, type: 3}
-  - {fileID: 4671037082726054394, guid: 961448d4f0b9ee949815f208da0c9cb4, type: 3}
-  spawnInterval: 0.8
+  spawnInterval: 0.3
   maxEnemies: 100
-  minSpawnRadius: 12
-  maxSpawnRadius: 20
+  minSpawnRadius: 10
+  maxSpawnRadius: 11
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 1152
@@ -1787,27 +1789,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
       propertyPath: tileRules.Array.data[0].noiseThreshold
-      value: 0.75
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
       propertyPath: tileRules.Array.data[1].noiseThreshold
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
       propertyPath: tileRules.Array.data[2].noiseThreshold
-      value: 0.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
-      propertyPath: tileRules.Array.data[3].noiseThreshold
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
-      propertyPath: tileRules.Array.data[4].noiseThreshold
+      propertyPath: tileRules.Array.data[3].noiseThreshold
       value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
+      propertyPath: tileRules.Array.data[4].noiseThreshold
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 9019594060514002302, guid: c0a0f9865b3bb6d439370e0ecf23cf89, type: 3}
       propertyPath: tileRules.Array.data[5].noiseThreshold
-      value: 0.85
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

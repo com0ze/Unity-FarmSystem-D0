@@ -692,8 +692,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   gamestopscreen: {fileID: 0}
-  health: 3
-  FullHealth: 3
+  weaponText: {fileID: 0}
+  powerText: {fileID: 0}
+  health: 5
+  FullHealth: 5
   hearts:
   - {fileID: 0}
   - {fileID: 0}
@@ -728,6 +730,8 @@ MonoBehaviour:
   downSprite: {fileID: 357006442158401228, guid: 386483571f01b22498371881e1071651, type: 3}
   leftSprite: {fileID: -2208510542369132325, guid: a286b8fdc5b920247bac48c07d53cc1a, type: 3}
   rightSprite: {fileID: -4345969612696422427, guid: 3b18dcb7f853b634f91490d1c0b7ff6e, type: 3}
+  audioSource: {fileID: 0}
+  damageClip: {fileID: 0}
 --- !u!114 &5987875516494652849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -755,6 +759,7 @@ MonoBehaviour:
   hitboxPrefab: {fileID: 1327312467537717248, guid: 01424f5b71f6edc45a645ad9eab71f4a, type: 3}
   damage: 1
   attackCooldown: 0.8
+  umbrellaAnimator: {fileID: 0}
 --- !u!114 &2211128712690204176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -787,6 +792,7 @@ MonoBehaviour:
   hitboxPrefab: {fileID: 4578781017986196670, guid: 60959f3ccaa4c0b4c9d8107cd48d8b53, type: 3}
   damage: 1
   attackCooldown: 0.8
+  chairAnimator: {fileID: 0}
 --- !u!114 &5333949828030457909
 MonoBehaviour:
   m_ObjectHideFlags: 0

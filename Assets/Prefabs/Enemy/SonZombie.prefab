@@ -429,8 +429,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc3b578a4ea8da446b4a3d40ca3c5767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 3
-  maxHealth: 3
+  health: 1
+  maxHealth: 1
   healthBar: {fileID: 3694539687231082931}
 --- !u!61 &4026515395790651121
 BoxCollider2D:
@@ -549,7 +549,7 @@ MonoBehaviour:
   radius: 0.5
   height: 2
   canMove: 1
-  maxSpeed: 1
+  maxSpeed: 1.8
   gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2

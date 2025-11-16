@@ -24,7 +24,7 @@ public class MeleeAttack : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         // 충돌 대상이 Enemy인지 확인
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") || other.CompareTag("Boss"))
         {
             Enemy enemyScript = other.GetComponent<Enemy>();
             if (enemyScript != null)

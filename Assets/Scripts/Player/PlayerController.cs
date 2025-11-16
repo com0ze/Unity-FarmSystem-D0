@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -41,6 +42,8 @@ public class PlayerController : MonoBehaviour
     private WeaponID previousWeaponState;
     private SpriteRenderer spriteRenderer;
     private Coroutine damageCoroutine;
+    // 현재 플레이어와 접촉 중인 적 콜라이더 집합
+    private HashSet<Collider2D> enemiesTouching = new HashSet<Collider2D>();
 
     [Header("무기 스크립트")]
     public Unarmed UnarmedScript;
@@ -276,7 +279,13 @@ public class PlayerController : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D coll)
     {
-        if (coll.gameObject.CompareTag("Enemy"))
+        if (!(coll.CompareTag("Enemy") || coll.CompareTag("Boss")))
+            return;
+
+        // 추가: 적 콜라이더를 집합에 추가
+        bool added = enemiesTouching.Add(coll);
+        // 첫 번째 적이 닿은 경우에만 코루틴 시작
+        if (added && enemiesTouching.Count == 1)
         {
             if (damageCoroutine == null)
             {
@@ -287,7 +296,13 @@ public class PlayerController : MonoBehaviour
 
     void OnTriggerExit2D(Collider2D coll)
     {
-        if (coll.gameObject.CompareTag("Enemy"))
+        if (!(coll.CompareTag("Enemy") || coll.CompareTag("Boss")))
+            return;
+
+        // 적 콜라이더 제거
+        enemiesTouching.Remove(coll);
+        // 더 이상 닿아있는 적이 없으면 코루틴 중지
+        if (enemiesTouching.Count == 0)
         {
             if (damageCoroutine != null)
             {

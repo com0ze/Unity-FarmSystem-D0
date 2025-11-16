@@ -389,7 +389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 462ea74e7013566468e5e958bd3a5db9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DespawnOnDistance
-  despawnDistance: 40
+  despawnDistance: 80
 --- !u!1 &4974377623514575265
 GameObject:
   m_ObjectHideFlags: 0

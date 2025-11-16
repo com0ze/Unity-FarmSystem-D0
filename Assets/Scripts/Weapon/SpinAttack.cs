@@ -30,7 +30,7 @@ public class SpinAttack : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D other)
     {
-        if (other == null || !other.CompareTag("Enemy"))
+        if ((other == null || !other.CompareTag("Enemy")) && (other == null || !other.CompareTag("Boss")))
         {
             return; 
         }
@@ -42,7 +42,6 @@ public class SpinAttack : MonoBehaviour
                 return;
             }
         }
-
         Enemy enemyScript = other.GetComponent<Enemy>();
         if (enemyScript != null)
         {
