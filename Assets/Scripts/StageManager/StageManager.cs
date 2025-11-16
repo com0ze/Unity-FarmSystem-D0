@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -181,7 +182,14 @@ public class StageManager : MonoBehaviour
     {
         if (Gamemanager.Instance != null)
         {
-            Gamemanager.Instance.SpawnPortals();
+            if (SceneManager.GetActiveScene().name == "StartStage")
+            {
+                StartCoroutine(SpawnPortalsWithDelay(1f));
+            }
+            else
+            {
+                Gamemanager.Instance.SpawnPortals();
+            }
         }
         
         // 무한맵 클리어 시 타이머 숨기기
@@ -193,6 +201,13 @@ public class StageManager : MonoBehaviour
             if (TimePanel != null)
                 TimePanel.SetActive(false);
         }
+    }
+
+    IEnumerator SpawnPortalsWithDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (Gamemanager.Instance != null)
+            Gamemanager.Instance.SpawnPortals();
     }
     
     // 남은 시간 반환 (무한맵용)

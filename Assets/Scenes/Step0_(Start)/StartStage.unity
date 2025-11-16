@@ -2567,7 +2567,7 @@ MonoBehaviour:
   emptyHeart: {fileID: 7904136456745960365, guid: 8a4d76340f323c94ca88e686bf807322, type: 3}
   speed: 2
   damageMultiplier: 1
-  currentWeaponState: 1
+  currentWeaponState: 0
   UnarmedScript: {fileID: 494557989}
   chairScript: {fileID: 494557988}
   ExtinguisherScript: {fileID: 494557990}
