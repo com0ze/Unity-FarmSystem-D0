@@ -2586,6 +2586,8 @@ MonoBehaviour:
   downSprite: {fileID: 357006442158401228, guid: 386483571f01b22498371881e1071651, type: 3}
   leftSprite: {fileID: -2208510542369132325, guid: a286b8fdc5b920247bac48c07d53cc1a, type: 3}
   rightSprite: {fileID: -4345969612696422427, guid: 3b18dcb7f853b634f91490d1c0b7ff6e, type: 3}
+  audioSource: {fileID: 0}
+  damageClip: {fileID: 0}
 --- !u!58 &494557986
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2647,8 +2649,8 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 7
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!114 &494557988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3327,9 +3329,9 @@ MonoBehaviour:
   - S1_L1(Class)
   - S1_L2(Library)
   Rlist:
-  - S1_R0
-  - S1_R1
-  - S1_R2
+  - S1_R0(Field)
+  - S1_R1(Class)
+  - S1_R2(Library)
   Bosslist:
   - Boss0
   currentStageIndex: 0
@@ -8426,7 +8428,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1864587132}
   - component: {fileID: 1864587131}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
