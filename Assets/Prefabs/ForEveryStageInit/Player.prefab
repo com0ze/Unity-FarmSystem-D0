@@ -731,7 +731,7 @@ MonoBehaviour:
   leftSprite: {fileID: -2208510542369132325, guid: a286b8fdc5b920247bac48c07d53cc1a, type: 3}
   rightSprite: {fileID: -4345969612696422427, guid: 3b18dcb7f853b634f91490d1c0b7ff6e, type: 3}
   audioSource: {fileID: 0}
-  damageClip: {fileID: 0}
+  damageClip: {fileID: 8300000, guid: 79da347a99154b841bbcaa57c1615cf8, type: 3}
 --- !u!114 &5987875516494652849
 MonoBehaviour:
   m_ObjectHideFlags: 0

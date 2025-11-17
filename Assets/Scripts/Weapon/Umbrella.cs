@@ -7,10 +7,15 @@ public class Umbrella : MonoBehaviour
     public int damage = 1;
     public float attackCooldown = 0.8f;
 
+    // ★ 추가된 부분: 공격 사운드 관련
+    [Header("우산 공격 사운드")]
+    public AudioClip attackClip;      // 공격 사운드 클립
+    public AudioSource audioSource;   // 어떤 AudioSource로 재생할지
 
     private float lastAttackTime;
     private PlayerController player;
     [SerializeField] private Animator umbrellaAnimator;
+
     private const string ATTACK_TRIGGER_Up = "UmbrellaAttackUp";
     private const string ATTACK_TRIGGER_Down = "UmbrellaAttackDown";
     private const string ATTACK_TRIGGER_Right = "UmbrellaAttack";
@@ -20,6 +25,11 @@ public class Umbrella : MonoBehaviour
     {
         player = GetComponent<PlayerController>();
 
+        // ★ 추가된 부분: Umbrella에서 사용할 AudioSource를 PlayerController에서 가져오기
+        if (player != null)
+        {
+            audioSource = player.audioSource;
+        }
     }
 
     void OnEnable()
@@ -71,8 +81,15 @@ public class Umbrella : MonoBehaviour
             umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Right);
         }
     }
+
     void PerformAttack(Vector2 attackDirection)
     {
+        // ★ 추가된 부분: 공격 시 사운드 재생
+        if (attackClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(attackClip);
+        }
+
         Quaternion attackRotation = Quaternion.FromToRotation(Vector3.up, attackDirection);
 
         GameObject hitboxGO = Instantiate(hitboxPrefab, player.transform.position, attackRotation);
