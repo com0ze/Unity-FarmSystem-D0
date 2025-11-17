@@ -38,6 +38,13 @@ public class EnemySpawner : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(spawnInterval);
+
+            // 포탈이 이미 생성되어 있다면 더 이상 적을 스폰하지 않음
+            if (FindFirstObjectByType<LPortal>() != null || FindFirstObjectByType<RPortal>() != null)
+            {
+                yield break; // 코루틴 종료 -> 스폰 중지
+            }
+
             if (transform.childCount >= maxEnemies) continue; 
 
             TrySpawnEnemy();
