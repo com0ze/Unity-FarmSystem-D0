@@ -19,6 +19,11 @@ public class Laser : MonoBehaviour
         InitializeRotations();
     }
 
+    void OnEnable()
+    {
+        lastAttackTime = Time.time;
+    }
+
     private void InitializeRotations()
     {
         visualRotations = new Dictionary<Vector2, Quaternion>();
@@ -30,7 +35,7 @@ public class Laser : MonoBehaviour
 
     void Update()
     {
-        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
+        if (Time.time < lastAttackTime + attackCooldown)
         {
             return;
         }
@@ -48,7 +53,7 @@ public class Laser : MonoBehaviour
 
         if (attackDirection != Vector2.zero)
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             RotateLaserVisuals(attackDirection);
             PerformShoot(attackDirection);
         }

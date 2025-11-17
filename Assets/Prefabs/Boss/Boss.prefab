@@ -355,8 +355,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc3b578a4ea8da446b4a3d40ca3c5767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 100
-  maxHealth: 100
+  health: 500
+  maxHealth: 500
   healthBar: {fileID: 4426991639354808084}
 --- !u!61 &6835127587147602880
 BoxCollider2D:

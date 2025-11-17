@@ -22,10 +22,15 @@ public class Umbrella : MonoBehaviour
 
     }
 
+    void OnEnable()
+    {
+        lastAttackTime = Time.time;
+    }
+
     void Update()
     {
         //쿨다운 체크
-        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
+        if (Time.time < lastAttackTime + attackCooldown)
         {
             return;
         }
@@ -43,25 +48,25 @@ public class Umbrella : MonoBehaviour
 
         if (attackDirection == Vector2.up)
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformAttack(attackDirection);
             umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Up);
         }
         if (attackDirection == Vector2.down)
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformAttack(attackDirection);
             umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Down);
         }
         if (attackDirection == Vector2.left)
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformAttack(attackDirection);
             umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Left);
         }
         if (attackDirection == Vector2.right)
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformAttack(attackDirection);
             umbrellaAnimator.SetTrigger(ATTACK_TRIGGER_Right);
         }

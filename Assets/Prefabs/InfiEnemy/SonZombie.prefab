@@ -109,7 +109,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -10}
+  m_AnchoredPosition: {x: -27, y: -16}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9200578885662319985
@@ -432,8 +432,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc3b578a4ea8da446b4a3d40ca3c5767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 1
-  maxHealth: 1
+  health: 30
+  maxHealth: 30
   healthBar: {fileID: 7207152270419798643}
 --- !u!61 &4026515395790651121
 BoxCollider2D:
@@ -552,7 +552,7 @@ MonoBehaviour:
   radius: 0.5
   height: 2
   canMove: 1
-  maxSpeed: 1.8
+  maxSpeed: 1.6
   gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
@@ -813,4 +813,4 @@ MonoBehaviour:
   slider: {fileID: 1054030544538073174}
   healthText: {fileID: 2702340709203941075}
   target: {fileID: 8392717039820612233}
-  offset: {x: 0, y: 1.5, z: 0}
+  offset: {x: 0, y: 0.55, z: 0}

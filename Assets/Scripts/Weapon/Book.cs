@@ -17,10 +17,15 @@ public class Book : MonoBehaviour
     {
         player = GetComponent<PlayerController>();
     }
+
+    void OnEnable()
+    {
+        lastAttackTime = Time.time;
+    }
     
     void Update()
     {
-        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
+        if (Time.time < lastAttackTime + attackCooldown)
         {
             return;
         }
@@ -38,7 +43,7 @@ public class Book : MonoBehaviour
 
         if (attackDirection != Vector2.zero)
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformShoot(attackDirection);
         }
     }
