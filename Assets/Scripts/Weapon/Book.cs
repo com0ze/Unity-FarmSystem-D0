@@ -10,12 +10,23 @@ public class Book : MonoBehaviour
     public float attackCooldown = 0.5f;
     public int damage = 1;
 
+    // ★ 추가된 부분: 공격 사운드
+    [Header("책 공격 사운드")]
+    public AudioClip attackClip;      // 공격할 때 나는 사운드
+    public AudioSource audioSource;   // Player의 AudioSource를 재사용
+
     private float lastAttackTime; 
     private PlayerController player;
 
     void Awake()
     {
         player = GetComponent<PlayerController>();
+
+        // ★ 추가된 부분: Player의 AudioSource 가져오기
+        if (player != null)
+        {
+            audioSource = player.audioSource;
+        }
     }
     
     void Update()
@@ -45,11 +56,19 @@ public class Book : MonoBehaviour
 
     public void PerformShoot(Vector2 attackDirection)
     {
+        // ★ 추가된 부분: 공격 사운드 재생
+        if (attackClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(attackClip);
+        }
+
         GameObject book = Instantiate(BookPrefab);
         book.transform.position = player.transform.position;
         book.GetComponent<Rigidbody2D>().AddForce(attackDirection * bookSpeed);
+
         GameObject hitboxGO = Instantiate(hitboxPrefab, book.transform.position, quaternion.identity);
         hitboxGO.transform.SetParent(book.transform);
+
         RangeSuddenAttack hitboxScript = hitboxGO.GetComponent<RangeSuddenAttack>();
 
         if (hitboxScript != null)

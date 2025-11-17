@@ -2587,7 +2587,7 @@ MonoBehaviour:
   leftSprite: {fileID: -2208510542369132325, guid: a286b8fdc5b920247bac48c07d53cc1a, type: 3}
   rightSprite: {fileID: -4345969612696422427, guid: 3b18dcb7f853b634f91490d1c0b7ff6e, type: 3}
   audioSource: {fileID: 0}
-  damageClip: {fileID: 0}
+  damageClip: {fileID: 8300000, guid: 79da347a99154b841bbcaa57c1615cf8, type: 3}
 --- !u!58 &494557986
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2666,6 +2666,8 @@ MonoBehaviour:
   hitboxPrefab: {fileID: 4578781017986196670, guid: 60959f3ccaa4c0b4c9d8107cd48d8b53, type: 3}
   damage: 1
   attackCooldown: 0.8
+  attackClip: {fileID: 8300000, guid: 31ce7ac21dc8e494ab4b1d78dd79657f, type: 3}
+  audioSource: {fileID: 0}
   chairAnimator: {fileID: 1250795311}
 --- !u!114 &494557989
 MonoBehaviour:
@@ -2696,6 +2698,8 @@ MonoBehaviour:
   spinDuration: 3
   attackCooldown: 1.5
   smokePivotObject: {fileID: 293118830}
+  loopAttackSound: {fileID: 8300000, guid: 5d82a845d173ca946b591d8f7d174c75, type: 3}
+  audioSource: {fileID: 0}
 --- !u!114 &494557991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2711,6 +2715,8 @@ MonoBehaviour:
   hitboxPrefab: {fileID: 1327312467537717248, guid: 01424f5b71f6edc45a645ad9eab71f4a, type: 3}
   damage: 1
   attackCooldown: 0.8
+  attackClip: {fileID: 8300000, guid: dff59513b31476940a8a61e42235c434, type: 3}
+  audioSource: {fileID: 0}
   umbrellaAnimator: {fileID: 1179498629}
 --- !u!114 &494557992
 MonoBehaviour:
@@ -2731,6 +2737,9 @@ MonoBehaviour:
   attackCooldown: 0.5
   damage: 1
   DealTime: 0.3
+  throwSound: {fileID: 8300000, guid: 7026254dd3146524bba01b2fa70e4585, type: 3}
+  crashSound: {fileID: 8300000, guid: 30fec2cc0d363c342a1312f74dc9be73, type: 3}
+  audioSource: {fileID: 0}
 --- !u!114 &494557993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2748,6 +2757,8 @@ MonoBehaviour:
   attackCooldown: 5
   damage: 1
   DealTime: 0.1
+  attackClip: {fileID: 8300000, guid: bfe3c6f3f6503304387414658ea989b1, type: 3}
+  audioSource: {fileID: 0}
 --- !u!114 &494557994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2765,6 +2776,8 @@ MonoBehaviour:
   bookSpeed: 100
   attackCooldown: 0.5
   damage: 1
+  attackClip: {fileID: 8300000, guid: 7026254dd3146524bba01b2fa70e4585, type: 3}
+  audioSource: {fileID: 0}
 --- !u!95 &494557995
 Animator:
   serializedVersion: 7

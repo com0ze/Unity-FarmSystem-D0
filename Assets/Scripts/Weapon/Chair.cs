@@ -8,6 +8,10 @@ public class Chair : MonoBehaviour
     public int damage = 1;
     public float attackCooldown = 0.8f;
 
+    // ★ 추가된 부분: 공격 사운드 관련 변수
+    [Header("의자 공격 사운드")]
+    public AudioClip attackClip;      // 공격 사운드
+    public AudioSource audioSource;   // 재생할 AudioSource
 
     private float lastAttackTime;
     private PlayerController player; // 플레이어 정보 (위치 등)
@@ -21,9 +25,14 @@ public class Chair : MonoBehaviour
     {
         player = GetComponent<PlayerController>();
 
+        // ★ 추가된 부분: Player에 있는 AudioSource를 재사용
+        if (player != null)
+        {
+            audioSource = player.audioSource;
+        }
     }
 
-void Update()
+    void Update()
     {
         //쿨다운 체크
         if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
@@ -41,7 +50,7 @@ void Update()
             attackDirection = Vector2.left;
         else if (Input.GetKeyDown(KeyCode.RightArrow))
             attackDirection = Vector2.right;
-        
+
         if (attackDirection == Vector2.up)
         {
             lastAttackTime = Time.timeSinceLevelLoad;
@@ -67,8 +76,15 @@ void Update()
             chairAnimator.SetTrigger(ATTACK_TRIGGER_Left);
         }
     }
+
     void PerformAttack(Vector2 attackDirection)
     {
+        // ★ 추가된 부분: 공격 사운드 재생
+        if (attackClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(attackClip);
+        }
+
         Quaternion attackRotation = Quaternion.FromToRotation(Vector3.up, attackDirection);
 
         GameObject hitboxGO = Instantiate(hitboxPrefab, player.transform.position, attackRotation);

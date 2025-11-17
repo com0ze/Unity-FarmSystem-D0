@@ -25,7 +25,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("플레이어 스탯")]
     public float health = 10.0f; // 현재 체력
-    public float FullHealth = 10.0f; // 최대 체력 (10개 x)
+    public float FullHealth = 10.0f; // 최대 체력
 
     public Image[] hearts = {};
     public Sprite fullHeart;
@@ -34,7 +34,6 @@ public class PlayerController : MonoBehaviour
 
     // 추가된 부분 11/14 김강현
     public float damageMultiplier = 1.0f; // 데미지 배율
-    // 여기까지 (11/14 김강현)
 
     //추가된 부분 (김강현 11/8)
     [Header("무기 상태 ")]
@@ -42,7 +41,6 @@ public class PlayerController : MonoBehaviour
     private WeaponID previousWeaponState;
     private SpriteRenderer spriteRenderer;
     private Coroutine damageCoroutine;
-    // 현재 플레이어와 접촉 중인 적 콜라이더 집합
     private HashSet<Collider2D> enemiesTouching = new HashSet<Collider2D>();
 
     [Header("무기 스크립트")]
@@ -59,7 +57,6 @@ public class PlayerController : MonoBehaviour
     public GameObject chairVisuals;
     public GameObject ExtinguisherVisuals;
     public GameObject UmbrellaVisuals;
-    //여기까지 (김강현 11/8)
     public GameObject BookVisuals;
     public GameObject LaserVisuals;
     public GameObject FlaskVisuals;
@@ -77,14 +74,15 @@ public class PlayerController : MonoBehaviour
     public AudioClip damageClip;
 
     // --- [수정된 부분 1] ---
-    // 물리 이동을 위한 변수 추가
     private Rigidbody2D rb;
-    private Vector2 movementInput; 
-    // -----------------------
+    private Vector2 movementInput;
+
+    // ★ 추가됨 : 플레이어 사망 여부
+    private bool isDead = false;
+
 
     void Awake()
     {
-        // 버그 수정
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -105,10 +103,8 @@ public class PlayerController : MonoBehaviour
         
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        // --- [수정된 부분 2] ---
-        // Rigidbody 컴포넌트 가져오기
         rb = GetComponent<Rigidbody2D>();
-        // AudioSource 설정 (Inspector에 할당하지 않은 경우 자동으로 추가)
+
         if (audioSource == null)
         {
             audioSource = GetComponent<AudioSource>();
@@ -118,10 +114,9 @@ public class PlayerController : MonoBehaviour
                 audioSource.playOnAwake = false;
             }
         }
-        // -----------------------
     }
 
-    //추가된 부분 (김강현 11/8)
+
     void Start()
     {
         previousWeaponState = currentWeaponState;
@@ -129,7 +124,7 @@ public class PlayerController : MonoBehaviour
         UpdateWeaponText();
         UpdatePowerText();
     }
-    //여기까지(김강현 11/8)
+
 
     public void Continue()
     {
@@ -143,21 +138,21 @@ public class PlayerController : MonoBehaviour
         Time.timeScale = 0;
     }
 
-    // 게임 종료 함수인데 에디터에서는 안 먹히고 빌드에서만 먹힙니다.
     public void KillGame()
     {
         Application.Quit();
     }
 
+
     void Update()
     {
-        // hearts 배열 검증 (씬 전환 시 UI가 파괴될 수 있음)
+        if (isDead) return; // ★ 추가됨 : 죽었으면 조작 차단
+
         if (hearts != null && hearts.Length > 0)
         {
             for (int i = 0; i < hearts.Length; i++)
             {
-                if (hearts[i] == null) // 개별 Image가 파괴되었는지 확인
-                    continue;
+                if (hearts[i] == null) continue;
                     
                 if (i < health)
                 {
@@ -173,25 +168,19 @@ public class PlayerController : MonoBehaviour
                     c.a = 1f;
                     hearts[i].color = c;
                 }
-                else 
-                    continue;
             }
         }
-        // 키보드 객체
+
         var kb = Keyboard.current;
         if (kb == null)
             return;
 
-        // --- [수정된 부분 3] ---
-        // WASD 입력 벡터 구성 (입력만 받고 이동은 X)
         Vector2 input = Vector2.zero;
         if (kb.wKey.isPressed) input.y += 1f;
         if (kb.sKey.isPressed) input.y -= 1f;
         if (kb.aKey.isPressed) input.x -= 1f;
         if (kb.dKey.isPressed) input.x += 1f;
-        // -----------------------
 
-        // 일시정지 메뉴
         if (kb.escapeKey.wasPressedThisFrame)
         {
             if (!gamestopscreen.activeSelf)
@@ -200,16 +189,10 @@ public class PlayerController : MonoBehaviour
                 Continue();
         }
 
-        // 대각선 속도 보정
         if (input.sqrMagnitude > 1f) input = input.normalized;
 
-        // --- [수정된 부분 4] ---
-        // 입력값을 FixedUpdate에서 사용할 수 있도록 변수에 저장
         movementInput = input;
         
-        // ❌ 삭제된 부분: transform.Translate(delta, Space.World);
-        // -----------------------
-
         if (Mathf.Abs(input.x) > Mathf.Abs(input.y))
         {
             if (input.x > 0)
@@ -226,16 +209,15 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // --- [수정된 부분 5] ---
-    // 물리 이동을 위한 FixedUpdate 추가
+
     void FixedUpdate()
     {
-        // Rigidbody를 이용해 이동 (벽에 막힘)
+        if (isDead) return;
+
         if (rb != null)
         {
             Vector2 newPosition = rb.position + movementInput * speed * Time.fixedDeltaTime;
-            
-            // 캐릭터 화면에 가두기 (Rigidbody 위치로)
+
             Camera currentCam = Camera.main;
             if (currentCam != null)
             {
@@ -248,60 +230,76 @@ public class PlayerController : MonoBehaviour
             rb.MovePosition(newPosition);
         }
     }
-    // -----------------------
 
+
+    // ★★★ 수정된 TakeDamage() 핵심 ★★★
     void TakeDamage(float value)
     {
+        if (isDead) return;  // ★ 추가됨 : 이미 죽었으면 무시
+
         health -= value;
-        // 데미지 소리 재생
-        if (damageClip != null)
-        {
-            if (audioSource != null)
-            {
-                audioSource.PlayOneShot(damageClip);
-            }
-            else
-            {
-                AudioSource.PlayClipAtPoint(damageClip, transform.position);
-            }
-        }
+
+        // ★ 중복 재생 제거 + 사운드 안전하게 재생
+        if (damageClip != null && audioSource != null)
+            audioSource.PlayOneShot(damageClip);
+
         Debug.Log("player의 체력 : " + health);
+
+        // ★ 사망 처리
+        if (health <= 0 && !isDead)
+        {
+            isDead = true;
+
+            // 모든 데미지 코루틴 종료
+            if (damageCoroutine != null)
+            {
+                StopCoroutine(damageCoroutine);
+                damageCoroutine = null;
+            }
+
+            // 모든 사운드 종료
+            if (audioSource != null)
+                audioSource.Stop();
+
+            Debug.Log("플레이어 사망");
+        }
     }
+
 
     IEnumerator DamageOverTime(float damage, float delay)
     {
-        while (true)
+        while (!isDead) // ★ 추가됨
         {
             TakeDamage(damage);
             yield return new WaitForSeconds(delay);
         }
     }
 
+
     void OnTriggerEnter2D(Collider2D coll)
     {
+        if (isDead) return; // ★ 추가됨
+
         if (!(coll.CompareTag("Enemy") || coll.CompareTag("Boss")))
             return;
 
-        // 추가: 적 콜라이더를 집합에 추가
         bool added = enemiesTouching.Add(coll);
-        // 첫 번째 적이 닿은 경우에만 코루틴 시작
+
         if (added && enemiesTouching.Count == 1)
         {
             if (damageCoroutine == null)
-            {
                 damageCoroutine = StartCoroutine(DamageOverTime(1.0f, 1.0f));
-            }
         }
     }
+
 
     void OnTriggerExit2D(Collider2D coll)
     {
         if (!(coll.CompareTag("Enemy") || coll.CompareTag("Boss")))
             return;
 
-        // 적 콜라이더 제거
         enemiesTouching.Remove(coll);
-        // 더 이상 닿아있는 적이 없으면 코루틴 중지
+
         if (enemiesTouching.Count == 0)
         {
             if (damageCoroutine != null)
@@ -312,7 +310,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // 추가된 부분(김강현 11/8)
+
+    // 무기 교체 로직 (그대로 유지)
     public void ChangeWeapon(WeaponID newWeapon)
     {
         if (UnarmedScript != null) UnarmedScript.enabled = false;
@@ -347,18 +346,22 @@ public class PlayerController : MonoBehaviour
                 if (ExtinguisherScript != null) ExtinguisherScript.enabled = true;
                 if (ExtinguisherVisuals != null) ExtinguisherVisuals.SetActive(true);
                 break;
+
             case WeaponID.Umbrella:
                 if (UmbrellaScript != null) UmbrellaScript.enabled = true;
                 if (UmbrellaVisuals != null) UmbrellaVisuals.SetActive(true);
                 break;
+
             case WeaponID.Book:
                 if (BookScript != null) BookScript.enabled = true;
                 if (BookVisuals != null) BookVisuals.SetActive(true);
                 break;
+
             case WeaponID.Laser:
                 if (LaserScript != null) LaserScript.enabled = true;
                 if (LaserVisuals != null) LaserVisuals.SetActive(true);
                 break;
+
             case WeaponID.Flask:
                 if (FlaskScript != null) FlaskScript.enabled = true;
                 if (FlaskVisuals != null) FlaskVisuals.SetActive(true);
@@ -369,27 +372,21 @@ public class PlayerController : MonoBehaviour
         previousWeaponState = newWeapon;
         UpdateWeaponText();
     }
-    //여기까지(김강현 11/8)
 
 
-    //추가된 부분 11/14 김강현
-    
-    //최대 체력 증가 함수
     public void IncreaseMaxHealth(float amount)
     {
         FullHealth += amount;
-        health = FullHealth; // 체력 회복
+        health = FullHealth;
         Debug.Log("최대 체력 증가, 현재 체력 : " + FullHealth);
     }
 
-    //데미지 배율 증가 함수
     public void IncreaseDamageMultiplier(float amount)
     {
         damageMultiplier += amount;
         UpdatePowerText();
         Debug.Log("데미지 배율 증가, 현재 데미지 배율 : " + damageMultiplier);
     }
-    //여기까지(김강현 11/14)
 
     public void UpdateWeaponText()
     {

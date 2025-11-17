@@ -391,6 +391,7 @@ MonoBehaviour:
   health: 3
   maxHealth: 3
   healthBar: {fileID: 8136415083143625104}
+  hitSound: {fileID: 8300000, guid: 6e6c26cb0aa7a7e45a57083e47be83aa, type: 3}
 --- !u!61 &7398402088584213463
 BoxCollider2D:
   m_ObjectHideFlags: 0

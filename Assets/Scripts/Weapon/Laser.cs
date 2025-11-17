@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.Mathematics;
+
 public class Laser : MonoBehaviour
 {
     [Header("레이저 무기 스탯")]
@@ -9,14 +10,26 @@ public class Laser : MonoBehaviour
     public float attackCooldown = 0.5f;
     public int damage = 1;
     public float DealTime = 0.1f;
+
     private float lastAttackTime;
     private PlayerController player;
     private Dictionary<Vector2, Quaternion> visualRotations;
+
+    // ★ 추가된 부분: 레이저 사운드 변수
+    [Header("레이저 공격 사운드")]
+    public AudioClip attackClip;      // 발사 사운드
+    public AudioSource audioSource;   // Player 오디오 재사용
 
     void Awake()
     {
         player = GetComponent<PlayerController>();
         InitializeRotations();
+
+        // ★ 추가된 부분: Player의 AudioSource 가져오기
+        if (player != null)
+        {
+            audioSource = player.audioSource;
+        }
     }
 
     private void InitializeRotations()
@@ -64,7 +77,14 @@ public class Laser : MonoBehaviour
 
     public void PerformShoot(Vector2 attackDirection)
     {
+        // ★ 추가된 부분: 레이저 발사 사운드 재생
+        if (attackClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(attackClip);
+        }
+
         player.LaserVisuals.gameObject.SetActive(true);
+
         GameObject laser = Instantiate(LaserPrefab);
         laser.transform.SetParent(player.LaserVisuals.transform);
         
@@ -76,6 +96,7 @@ public class Laser : MonoBehaviour
         hitboxGO.transform.SetParent(laser.transform);
         hitboxGO.transform.localRotation = Quaternion.identity;
         hitboxGO.transform.localScale = Vector3.one;
+
         RangeKeepAttack hitboxScript = hitboxGO.GetComponent<RangeKeepAttack>();
 
         if (hitboxScript != null)
