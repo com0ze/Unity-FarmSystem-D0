@@ -2732,7 +2732,7 @@ MonoBehaviour:
   crashedFlaskPrefab: {fileID: 6985838781775500107, guid: 321aae3496328914eb389a628e43ad48, type: 3}
   flaskSpeed: 700
   attackCooldown: 0.4
-  damage: 10
+  damage: 20
   DealTime: 0.3
 --- !u!114 &494557993
 MonoBehaviour:
