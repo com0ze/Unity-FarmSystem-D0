@@ -18,6 +18,7 @@ public class Boss : MonoBehaviour
     private Transform player;
     private Rigidbody2D rb;
     private Pathfinding.AIPath aiPath;
+    private EnemyDashSpriteSwitcher dashSpriteSwitcher;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +34,7 @@ public class Boss : MonoBehaviour
             rb.freezeRotation = true;
         }
         aiPath = GetComponent<Pathfinding.AIPath>();
+        dashSpriteSwitcher = GetComponent<EnemyDashSpriteSwitcher>();
         if (enemy != null)
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -60,6 +62,7 @@ public class Boss : MonoBehaviour
                     rb.linearVelocity = Vector2.zero;
                 if (aiPath != null)
                     aiPath.canMove = true;
+                dashSpriteSwitcher?.StopDashSprite();
             }
             return;
         }
@@ -92,6 +95,7 @@ public class Boss : MonoBehaviour
                     isDashing = true;
                     if (aiPath != null)
                         aiPath.canMove = false;
+                    dashSpriteSwitcher?.StartDashSprite();
                     dashEndTime = Time.time + adjustedDuration;
                     lastDashTime = Time.time;
                 }
@@ -108,6 +112,7 @@ public class Boss : MonoBehaviour
                 isDashing = true;
                 if (aiPath != null)
                     aiPath.canMove = false;
+                dashSpriteSwitcher?.StartDashSprite();
                 dashEndTime = Time.time + dashDuration;
                 lastDashTime = Time.time;
             }

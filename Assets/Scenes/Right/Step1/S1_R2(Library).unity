@@ -1632,10 +1632,10 @@ MonoBehaviour:
   - {fileID: 4671037082726054394, guid: eb2eaa64f9ff1ad4ea09c48efe7456d9, type: 3}
   - {fileID: 4671037082726054394, guid: 640a9e767d6e05f4fbdc7285d47611a3, type: 3}
   - {fileID: 4671037082726054394, guid: 34f04e339f530294990b5d75f42a3c54, type: 3}
-  spawnInterval: 0.3
-  maxEnemies: 100
-  minSpawnRadius: 10
-  maxSpawnRadius: 11
+  spawnInterval: 0.2
+  maxEnemies: 70
+  minSpawnRadius: 8
+  maxSpawnRadius: 9
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 1152

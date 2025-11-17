@@ -80,6 +80,15 @@ public class PlayerController : MonoBehaviour
     // 물리 이동을 위한 변수 추가
     private Rigidbody2D rb;
     private Vector2 movementInput; 
+    // 대시 관련
+    [Header("대시 설정")]
+    public float dashSpeed = 8f;
+    public float dashDuration = 0.18f;
+    public float dashCooldown = 1.0f;
+    private bool isDashing = false;
+    private Vector2 dashDirection = Vector2.zero;
+    private float dashEndTime = 0f;
+    private float lastDashTime = -Mathf.Infinity;
     // -----------------------
 
     void Awake()
@@ -206,6 +215,33 @@ public class PlayerController : MonoBehaviour
         // --- [수정된 부분 4] ---
         // 입력값을 FixedUpdate에서 사용할 수 있도록 변수에 저장
         movementInput = input;
+        // 스페이스바로 대시
+        if (kb.spaceKey.wasPressedThisFrame && Time.time - lastDashTime >= dashCooldown)
+        {
+            // 대시 방향: 입력이 있으면 입력 방향, 없으면 현재 바라보는 방향 기준
+            Vector2 dir = movementInput;
+            if (dir.sqrMagnitude < 0.01f)
+            {
+                // 현재 스프라이트로 방향 추정
+                if (spriteRenderer.sprite == rightSprite) dir = Vector2.right;
+                else if (spriteRenderer.sprite == leftSprite) dir = Vector2.left;
+                else if (spriteRenderer.sprite == upSprite) dir = Vector2.up;
+                else dir = Vector2.down;
+            }
+            if (dir.sqrMagnitude > 0.01f)
+            {
+                dashDirection = dir.normalized;
+                isDashing = true;
+                dashEndTime = Time.time + dashDuration;
+                lastDashTime = Time.time;
+            }
+        }
+
+        // 대시 종료 처리 (Update에서 체크)
+        if (isDashing && Time.time >= dashEndTime)
+        {
+            isDashing = false;
+        }
         
         // ❌ 삭제된 부분: transform.Translate(delta, Space.World);
         // -----------------------
@@ -233,19 +269,34 @@ public class PlayerController : MonoBehaviour
         // Rigidbody를 이용해 이동 (벽에 막힘)
         if (rb != null)
         {
-            Vector2 newPosition = rb.position + movementInput * speed * Time.fixedDeltaTime;
-            
-            // 캐릭터 화면에 가두기 (Rigidbody 위치로)
-            Camera currentCam = Camera.main;
-            if (currentCam != null)
+            if (isDashing)
             {
-                Vector3 vp = currentCam.WorldToViewportPoint(newPosition);
-                vp.x = Mathf.Clamp01(vp.x);
-                vp.y = Mathf.Clamp01(vp.y);
-                newPosition = currentCam.ViewportToWorldPoint(vp);
+                Vector2 newPosition = rb.position + dashDirection * dashSpeed * Time.fixedDeltaTime;
+                Camera currentCam = Camera.main;
+                if (currentCam != null)
+                {
+                    Vector3 vp = currentCam.WorldToViewportPoint(newPosition);
+                    vp.x = Mathf.Clamp01(vp.x);
+                    vp.y = Mathf.Clamp01(vp.y);
+                    newPosition = currentCam.ViewportToWorldPoint(vp);
+                }
+                rb.MovePosition(newPosition);
             }
-            
-            rb.MovePosition(newPosition);
+            else
+            {
+                Vector2 newPosition = rb.position + movementInput * speed * Time.fixedDeltaTime;
+                
+                // 캐릭터 화면에 가두기 (Rigidbody 위치로)
+                Camera currentCam = Camera.main;
+                if (currentCam != null)
+                {
+                    Vector3 vp = currentCam.WorldToViewportPoint(newPosition);
+                    vp.x = Mathf.Clamp01(vp.x);
+                    vp.y = Mathf.Clamp01(vp.y);
+                    newPosition = currentCam.ViewportToWorldPoint(vp);
+                }
+                rb.MovePosition(newPosition);
+            }
         }
     }
     // -----------------------
