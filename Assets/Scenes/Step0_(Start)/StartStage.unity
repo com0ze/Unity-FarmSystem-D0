@@ -2664,8 +2664,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chair
   hitboxPrefab: {fileID: 4578781017986196670, guid: 60959f3ccaa4c0b4c9d8107cd48d8b53, type: 3}
-  damage: 1
-  attackCooldown: 0.8
+  damage: 50
+  attackCooldown: 0.7
   chairAnimator: {fileID: 1250795311}
 --- !u!114 &494557989
 MonoBehaviour:
@@ -2691,7 +2691,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d362e794c9dc2394d80a084b0bb86309, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Extinguisher
-  damage: 1
+  damage: 30
   spinSpeed: 360
   spinDuration: 3
   attackCooldown: 1.5
@@ -2709,8 +2709,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Umbrella
   hitboxPrefab: {fileID: 1327312467537717248, guid: 01424f5b71f6edc45a645ad9eab71f4a, type: 3}
-  damage: 1
-  attackCooldown: 0.8
+  damage: 30
+  attackCooldown: 0.4
   umbrellaAnimator: {fileID: 1179498629}
 --- !u!114 &494557992
 MonoBehaviour:
@@ -2729,7 +2729,7 @@ MonoBehaviour:
   crashedFlaskPrefab: {fileID: 6985838781775500107, guid: 321aae3496328914eb389a628e43ad48, type: 3}
   flaskSpeed: 700
   attackCooldown: 0.5
-  damage: 1
+  damage: 10
   DealTime: 0.3
 --- !u!114 &494557993
 MonoBehaviour:
@@ -2746,7 +2746,7 @@ MonoBehaviour:
   LaserPrefab: {fileID: 1884626363674811708, guid: c0456d7f0cded5940838f2f9e8a58e3d, type: 3}
   hitboxPrefab: {fileID: 1173728543374418408, guid: 4f0c46880df95234b8545ce9084dea89, type: 3}
   attackCooldown: 5
-  damage: 1
+  damage: 5
   DealTime: 0.1
 --- !u!114 &494557994
 MonoBehaviour:
@@ -2764,7 +2764,7 @@ MonoBehaviour:
   hitboxPrefab: {fileID: 5780706858220029754, guid: c795723dd7bd52b4e8a3866e2c7d8a94, type: 3}
   bookSpeed: 100
   attackCooldown: 0.5
-  damage: 1
+  damage: 20
 --- !u!95 &494557995
 Animator:
   serializedVersion: 7

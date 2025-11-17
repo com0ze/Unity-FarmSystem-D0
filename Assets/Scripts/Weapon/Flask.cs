@@ -19,10 +19,15 @@ public class Flask : MonoBehaviour
     {
         player = GetComponent<PlayerController>();
     }
+
+    void OnEnable()
+    {
+        lastAttackTime = Time.time;
+    }
     void Update()
     {
         power = 1.5f;
-        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
+        if (Time.time < lastAttackTime + attackCooldown)
         {
             return;
         }
@@ -48,19 +53,19 @@ public class Flask : MonoBehaviour
 
         if (attackDirection != Vector2.zero && (attackDirection == Vector2.left || attackDirection == Vector2.right))
         {
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformThrow(attackDirection, power);
         }
         if (attackDirection != Vector2.zero && (attackDirection == Vector2.up))
         {
             power = 1.5f;
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformThrow(attackDirection, power);
         }
         if (attackDirection != Vector2.zero && (attackDirection == Vector2.down))
         {
             power = 1.6f;
-            lastAttackTime = Time.timeSinceLevelLoad;
+            lastAttackTime = Time.time;
             PerformThrow(attackDirection, power);
         }
     }
