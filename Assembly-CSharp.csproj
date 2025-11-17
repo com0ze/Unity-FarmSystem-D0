@@ -52,6 +52,8 @@
     <Compile Include="Assets\Scripts\GameManager\RewardData.cs" />
     <Compile Include="Assets\Scripts\Weapon\MeleeAttack.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
+    <Compile Include="Assets\Scripts\Enemy\EnemySpawner.cs" />
+    <Compile Include="Assets\Scripts\GameManager\SoundManager.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
     <Compile Include="Assets\Scripts\Weapon\SpinAttack.cs" />
     <Compile Include="Assets\Scripts\Weapon\Laser.cs" />
@@ -74,6 +76,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\Scripts\DontDestroy\ThisObjLivesTroughNextScene.cs" />
     <Compile Include="Assets\Scripts\GameManager\UIManager.cs" />
+    <Compile Include="Assets\Scripts\Enemy\Boss.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
@@ -81,6 +84,8 @@
     <Compile Include="Assets\Scripts\Player\PlayerController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ChatController.cs" />
     <Compile Include="Assets\Scripts\Weapon\Extinguisher.cs" />
+    <Compile Include="Assets\Scripts\StageManager\MapGenerator.cs" />
+    <Compile Include="Assets\Scripts\Enemy\HealthBar.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
     <Compile Include="Assets\Scripts\Weapon\Book.cs" />
@@ -90,10 +95,12 @@
     <Compile Include="Assets\Scripts\GameManager\ButtonFunc.cs" />
     <Compile Include="Assets\Scripts\Weapon\Chair.cs" />
     <Compile Include="Assets\Scripts\StageManager\RPortal.cs" />
+    <Compile Include="Assets\Scripts\GameManager\AStarTargetSetter.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
     <Compile Include="Assets\Scripts\StageManager\StageManager.cs" />
     <Compile Include="Assets\Scripts\GameManager\Gamemanager.cs" />
+    <Compile Include="Assets\Scripts\GameManager\SettingStart.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
     <Compile Include="Assets\Scripts\Camera\VirtualCameraSetup.cs" />
@@ -108,8 +115,10 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs" />
     <Compile Include="Assets\Scripts\Weapon\Unarmed.cs" />
+    <Compile Include="Assets\Scripts\Enemy\DespawnOnDistance.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
     <Compile Include="Assets\Scripts\Weapon\Umbrella.cs" />
+    <Compile Include="Assets\Scripts\GameManager\ForSetting.cs" />
     <Compile Include="Assets\Simple Scene Fade Load System\Scripts\Fader.cs" />
   </ItemGroup>
   <ItemGroup>

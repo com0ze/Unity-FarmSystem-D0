@@ -30,7 +30,7 @@ public class SpinAttack : MonoBehaviour
 
     void OnTriggerStay2D(Collider2D other)
     {
-        if (!other.CompareTag("Enemy"))
+        if ((other == null || !other.CompareTag("Enemy")) && (other == null || !other.CompareTag("Boss")))
         {
             return; 
         }
@@ -42,14 +42,28 @@ public class SpinAttack : MonoBehaviour
                 return;
             }
         }
-
         Enemy enemyScript = other.GetComponent<Enemy>();
         if (enemyScript != null)
         {
             int finalDamage = Mathf.RoundToInt(Curdamage * damageMultiplier);
             enemyScript.TakeDamage(finalDamage);
+            hitEnemies[other] = Time.time;
         }
+    }
 
-        hitEnemies[other] = Time.time;
+    void Update()
+    {
+        List<Collider2D> keysToRemove = new List<Collider2D>();
+        foreach (var key in hitEnemies.Keys)
+        {
+            if (key == null)
+            {
+                keysToRemove.Add(key);
+            }
+        }
+        foreach (var key in keysToRemove)
+        {
+            hitEnemies.Remove(key);
+        }
     }
 }
