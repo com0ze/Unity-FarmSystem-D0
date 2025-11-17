@@ -2710,7 +2710,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Umbrella
   hitboxPrefab: {fileID: 1327312467537717248, guid: 01424f5b71f6edc45a645ad9eab71f4a, type: 3}
   damage: 30
-  attackCooldown: 0.4
+  attackCooldown: 0.3
   umbrellaAnimator: {fileID: 1179498629}
 --- !u!114 &494557992
 MonoBehaviour:
@@ -2728,7 +2728,7 @@ MonoBehaviour:
   hitboxPrefab: {fileID: 5324534131682842690, guid: 4947c8371b6726845aa5f5c7ccf671f8, type: 3}
   crashedFlaskPrefab: {fileID: 6985838781775500107, guid: 321aae3496328914eb389a628e43ad48, type: 3}
   flaskSpeed: 700
-  attackCooldown: 0.5
+  attackCooldown: 0.4
   damage: 10
   DealTime: 0.3
 --- !u!114 &494557993
@@ -2763,7 +2763,7 @@ MonoBehaviour:
   BookPrefab: {fileID: 1112342533088570559, guid: 81338ff003acf8c489ae735ed59b2ff1, type: 3}
   hitboxPrefab: {fileID: 5780706858220029754, guid: c795723dd7bd52b4e8a3866e2c7d8a94, type: 3}
   bookSpeed: 100
-  attackCooldown: 0.5
+  attackCooldown: 0.3
   damage: 20
 --- !u!95 &494557995
 Animator:
