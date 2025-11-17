@@ -1,31 +1,89 @@
 using UnityEngine;
+using System.Collections;
+using Unity.Mathematics;
+using Pathfinding;
 
 public class Enemy : MonoBehaviour
 {
-    public float speed;
-    public float stopDistance;
-    private Transform target;
     [Header("적 능력치")]
-    public int health = 3;
-    private void Start()
+    [SerializeField] int health, maxHealth = 100;
+    [SerializeField] HealthBar healthBar;
+    
+    private Transform player;
+    private AIPath aiPath;
+    private SpriteRenderer spriteRenderer;
+    private bool canMove = false;
+    private void Awake()
     {
-        target = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
+        healthBar = GetComponentInChildren<HealthBar>();
     }
-    private void Update()
+
+    void Start() 
     {
-        if (Vector2.Distance(transform.position, target.position) > stopDistance)
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
         {
-            transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
+            player = playerObj.transform;
+            GetComponent<AIDestinationSetter>().target = player;
+        }
+        
+        aiPath = GetComponent<AIPath>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        
+        // 3초 후에 움직이기 시작
+        if (aiPath != null)
+        {
+            aiPath.canMove = false;
+            StartCoroutine(EnableMovementAfterDelay(3f));
+        }
+        health = maxHealth;
+        healthBar.UpdateHealthBar(health, maxHealth);
+    }
+    IEnumerator EnableMovementAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (aiPath != null)
+        {
+            aiPath.canMove = true;
+            canMove = true;
+        }
+    }
+    void Update()
+    {
+        if (canMove && player != null && spriteRenderer != null)
+        {
+            if (player.position.x < transform.position.x)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else
+            {
+                spriteRenderer.flipX = true;
+            }
         }
     }
     public void TakeDamage(int damage)
     {
         health -= damage;
-
-        // 체력 0 이하면 파괴
+        healthBar.UpdateHealthBar(health, maxHealth);
+        Debug.Log("enemy의 체력 : " + health);
         if (health <= 0)
         {
             Destroy(gameObject);
+        }
+    }
+
+    public IEnumerator KeepTakeDamage(float dealtime, int damage)
+    {
+        yield return new WaitForSeconds(dealtime);
+        if (gameObject != null)
+        {
+            health -= damage;
+            healthBar.UpdateHealthBar(health, maxHealth);
+            Debug.Log("enemy의 체력 : " + health);
+            if (health <= 0)
+                Destroy(gameObject);
+            
         }
     }
 }

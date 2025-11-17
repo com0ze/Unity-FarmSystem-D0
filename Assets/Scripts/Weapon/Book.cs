@@ -1,0 +1,67 @@
+using UnityEngine;
+using Unity.Mathematics;
+
+public class Book : MonoBehaviour
+{
+    [Header("책 무기 스탯")]
+    public GameObject BookPrefab; 
+    public GameObject hitboxPrefab;
+    public float bookSpeed = 100f;
+    public float attackCooldown = 0.5f;
+    public int damage = 1;
+
+    private float lastAttackTime; 
+    private PlayerController player;
+
+    void Awake()
+    {
+        player = GetComponent<PlayerController>();
+    }
+    
+    void Update()
+    {
+        if (Time.timeSinceLevelLoad - lastAttackTime < attackCooldown && lastAttackTime != 0)
+        {
+            return;
+        }
+
+        Vector2 attackDirection = Vector2.zero;
+
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+            attackDirection = Vector2.up;
+        if (Input.GetKeyDown(KeyCode.DownArrow))
+            attackDirection = Vector2.down; 
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
+            attackDirection = Vector2.left;
+        if (Input.GetKeyDown(KeyCode.RightArrow))
+            attackDirection = Vector2.right;
+
+        if (attackDirection != Vector2.zero)
+        {
+            lastAttackTime = Time.timeSinceLevelLoad;
+            PerformShoot(attackDirection);
+        }
+    }
+
+    public void PerformShoot(Vector2 attackDirection)
+    {
+        GameObject book = Instantiate(BookPrefab);
+        book.transform.position = player.transform.position;
+        book.GetComponent<Rigidbody2D>().AddForce(attackDirection * bookSpeed);
+        GameObject hitboxGO = Instantiate(hitboxPrefab, book.transform.position, quaternion.identity);
+        hitboxGO.transform.SetParent(book.transform);
+        RangeSuddenAttack hitboxScript = hitboxGO.GetComponent<RangeSuddenAttack>();
+
+        if (hitboxScript != null)
+        {
+            hitboxScript.Initialize(damage, player.damageMultiplier);
+
+        }
+        else
+        {
+            Debug.LogError(hitboxPrefab.name + " 프리팹에 RangedAttack.cs 스크립트가 없습니다!");
+        }
+        
+        Destroy(book, 2.0f);
+    }
+}
