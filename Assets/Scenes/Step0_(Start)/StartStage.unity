@@ -2766,7 +2766,7 @@ MonoBehaviour:
   BookPrefab: {fileID: 1112342533088570559, guid: 81338ff003acf8c489ae735ed59b2ff1, type: 3}
   hitboxPrefab: {fileID: 5780706858220029754, guid: c795723dd7bd52b4e8a3866e2c7d8a94, type: 3}
   bookSpeed: 100
-  attackCooldown: 0.3
+  attackCooldown: 0.2
   damage: 20
 --- !u!95 &494557995
 Animator:
