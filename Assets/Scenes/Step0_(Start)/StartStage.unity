@@ -2588,6 +2588,9 @@ MonoBehaviour:
   rightSprite: {fileID: -4345969612696422427, guid: 3b18dcb7f853b634f91490d1c0b7ff6e, type: 3}
   audioSource: {fileID: 0}
   damageClip: {fileID: 0}
+  dashSpeed: 10
+  dashDuration: 0.15
+  dashCooldown: 3
 --- !u!58 &494557986
 CircleCollider2D:
   m_ObjectHideFlags: 0
