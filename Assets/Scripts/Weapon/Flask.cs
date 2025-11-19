@@ -15,9 +15,14 @@ public class Flask : MonoBehaviour
     private float lastAttackTime;
     private PlayerController player;
     private float power = 1.5f;
+    [Header("플라스크 사운드")]
+    public AudioClip throwSound;
+    public AudioClip crashSound;
+    public AudioSource audioSource;
     void Awake()
     {
         player = GetComponent<PlayerController>();
+        audioSource = player.audioSource;
     }
 
     void OnEnable()
@@ -71,6 +76,7 @@ public class Flask : MonoBehaviour
     }
     public void PerformThrow(Vector2 attackDirection, float Power)
     {
+        audioSource.PlayOneShot(throwSound);
         GameObject flask = Instantiate(FlaskPrefab, transform.position, quaternion.identity);
         flask.GetComponent<Rigidbody2D>().AddForce((attackDirection + (Vector2.up * Power)) * flaskSpeed);
         StartCoroutine(AutoCrashAfterTime(flask, 0.5f));
@@ -87,6 +93,7 @@ public class Flask : MonoBehaviour
 
     public void Crash(GameObject flaskDestroy)
     {
+        audioSource.PlayOneShot(crashSound);
         GameObject crahsedSprite = Instantiate(crashedFlaskPrefab, flaskDestroy.transform.position, quaternion.identity);
         Destroy(crahsedSprite, 1.0f);
         GameObject hitboxGO = Instantiate(hitboxPrefab, flaskDestroy.transform.position, quaternion.identity);

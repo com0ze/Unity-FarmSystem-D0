@@ -16,11 +16,13 @@ public class Chair : MonoBehaviour
     private const string ATTACK_TRIGGER_Down = "ChairAttackDown";
     private const string ATTACK_TRIGGER_Right = "ChairAttack";
     private const string ATTACK_TRIGGER_Left = "ChairAttackLeft";
-
+    [Header("의자 사운드")]
+    public AudioClip attackClip;
+    public AudioSource audioSource;
     void Awake()
     {
         player = GetComponent<PlayerController>();
-
+        audioSource = player.audioSource;
     }
 
     void OnEnable()
@@ -74,6 +76,7 @@ void Update()
     }
     void PerformAttack(Vector2 attackDirection)
     {
+        audioSource.PlayOneShot(attackClip);
         Quaternion attackRotation = Quaternion.FromToRotation(Vector3.up, attackDirection);
 
         GameObject hitboxGO = Instantiate(hitboxPrefab, player.transform.position, attackRotation);
